@@ -463,3 +463,173 @@
     padding: 24px;
     box-sizing: border-box;
 }
+
+.contact-form-card {
+    width: 100%;
+
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.15);
+
+    padding: 36px;
+    box-sizing: border-box;
+}
+
+.form-row {
+    display:flex;
+    gap:16px;
+}
+
+.form-group {
+    display:flex;
+    flex-direction: column;
+    gap:6px;
+
+    flex:1;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #14170F;
+    text-align: left;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+
+    padding: 11px 14px;
+    border-radius: 10px;
+    border:1px solid rgba(0, 0, 0, 0.2);
+
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(20, 23, 15, 0.5);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0f4310;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.cf-disclaimer {
+    font-size: 0.8rem;
+    color: var(---mutée);
+    text-align: left;
+
+    margin-bottom: 20px;
+}
+
+.contact-submit {
+    width: 100%;
+    justify-content: center;
+}
+
+.form-status {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.form-status.success {
+    color: #0F4310
+}
+
+.form-status.error {
+    color: #C0392B;
+}
+
+.field-error {
+    border-color: #C0392B !important;
+    background-color: rgba(192, 57, 43, 0.04);
+}
+
+.brand-select,
+.brand-select::picker(select) {
+    appearance: base-select;
+}
+
+.brand-select {
+    width: 100%;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    text-align: left;
+
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+
+    background-color: white;
+    cursor: pointer;
+
+    transition: border-color 0.2s ease;
+}
+
+.brand-select:hover {
+    border-color: rgba(15, 67, 16, 0.4);
+}
+
+.brand-select:focus {
+    border-color: #0F4310;
+    outline: none;
+}
+
+.brand-select::picker(select) {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.2);
+    padding: 6px;
+
+    margin-top: 6px;
+}
+
+.brand-select option {
+    padding: 10px 12px;
+    border-radius: 8px;
+
+    font-size: 0.92rem;
+    color: #14170F;
+
+    cursor: pointer;
+}
+
+.brand-select option:hover,
+.brand-select option:checked {
+    background-color: rgba(15, 67, 16, 0.08);
+    color: #0F4310;
+}
+
+.brand-select::picker-icon {
+    color: #5B6259;
+    transition: transform 0.2s ease;
+}
+
+.brand-select:open::picker-icon {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+    .contact-us {
+        grid-template-columns: 1fr;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }   
+}

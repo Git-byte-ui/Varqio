@@ -1,0 +1,11 @@
+.contact-us {
+    display:grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items:start;
+    gap:4rem;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 24px 6rem;
+}
+
