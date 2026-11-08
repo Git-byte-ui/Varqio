@@ -465,6 +465,7 @@
 }
 
 .contact-form-card {
+    min-width: 0;
     width: 100%;
 
     background-color: white;
@@ -501,7 +502,7 @@
 .form-group select,
 .form-group textarea {
     font-family: 'Inter', sans-serif;
-    font-size: 0.92rem;
+    font-size: clamp(0.78rem, 2.5vw, 0.92rem);
 
     padding: 11px 14px;
     border-radius: 10px;
@@ -564,6 +565,7 @@
 }
 
 .brand-select {
+    min-width: 0;
     width: 100%;
 
     font-family: 'Inter', sans-serif;
@@ -576,6 +578,8 @@
 
     background-color: white;
     cursor: pointer;
+
+    box-sizing: border-box;
 
     transition: border-color 0.2s ease;
 }
@@ -623,6 +627,7 @@
 .brand-select:open::picker-icon {
     transform: rotate(180deg);
 }
+
 
 @media (max-width: 900px) {
     .contact-us {
