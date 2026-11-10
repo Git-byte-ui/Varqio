@@ -127,7 +127,7 @@
     left: 0;
     right: 0;
 
-    padding: 20px;
+    padding: 40px 20px;
 
     background: #F8F7FA;
 
@@ -186,25 +186,6 @@
 .nvb-midlink:hover {
     background-color: rgba(200, 200, 200, 1);
     cursor: pointer;
-}
-
-.right-navbtn {
-    color: white;
-    background-color: rgba(0, 0, 0, 0.8);
-    font-weight: 700;
-    font-size: 18px;
-
-    border-radius: 15px;
-    padding: 8px 12px;
-    height: 40px;
-
-    border: none;
-
-    transition: background-color 0.4s ease;
-}
-
-.right-navbtn:hover {
-    background-color: rgba(140, 140, 140, 1);
 }
 
 .nav-actions {

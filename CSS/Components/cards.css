@@ -467,6 +467,7 @@
 .contact-form-card {
     min-width: 0;
     width: 100%;
+    max-width: 650px;
 
     background-color: white;
     border: 1px solid rgba(0, 0, 0, 0.08);

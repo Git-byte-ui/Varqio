@@ -29,11 +29,35 @@
   background-color: #0f4310;
 }
 
+.connexion-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    font-weight: 700;
+    font-size: 18px ;
+
+    border-radius: 15px;
+    padding: 8px 12px;
+    height: 40px;
+
+    border: none;
+    text-decoration: none;
+
+    transition: background-color 0.4s ease;
+}
+
+.connexion-btn:hover {
+    background-color: rgba(140, 140, 140, 1);
+}
+
 @media (max-width: 749px) { 
     .request-button {
         min-width: 50%;
     }
-    .right-navbtn {
+    .connexion-btn {
         min-width: 50%;
     }
 }

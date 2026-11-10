@@ -38,8 +38,12 @@
 
 @media screen and (max-width: 1110px) {
     .contact-us {
-        grid-template-columns: 1fr;
-        gap: 2rem;
+        display:flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items:center;
+        
+        gap: 3rem;
     }
     .contact-text {
         display:flex;
