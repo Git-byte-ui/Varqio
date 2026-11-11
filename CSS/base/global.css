@@ -180,12 +180,18 @@ body {
     transition-delay: 0.85s;
 }
 
+
+/*
+
 @media (prefers-reduced-motion: reduce) {
     .reveal,
     .reveal-left,
-     .reveal-up {
+     .reveal-up,
+     .reveal-right {
         opacity: 1;
-        transform: none;
+        transform: none;                                 DESACTIVE TEMPORAIREMENT
         transition: none;
      }
 }
+     
+*/
