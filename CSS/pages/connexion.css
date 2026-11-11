@@ -1,0 +1,10 @@
+.auth-page {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    justify-content: center;
+    align-items:center;
+
+    min-height: 100vh;
+    padding: 4rem 20px;
+}
+
