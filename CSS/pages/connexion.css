@@ -5,7 +5,6 @@
     align-items:center;
 
     min-height: 100vh;
-    padding: 4rem 20px;
 }
 
 .auth-text {
@@ -17,7 +16,8 @@
     align-items: flex-start;
     justify-content: flex-start;
 
-    padding:40px;
+    
+    padding: 4rem ;
     gap: 1rem;
 
     text-align:left;
@@ -44,4 +44,16 @@
     color: var(--mutée);
     font-weight: 500;
     font-family: 'Inter', sans-serif;
+}
+
+@media screen and (max-width: 720px) {
+    .auth-page {
+        display: grid;
+        grid-template-columns:  1fr;
+
+        padding: 0;
+    }
+    .auth-text {
+        display: none;
+    }
 }
