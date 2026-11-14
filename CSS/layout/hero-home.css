@@ -57,6 +57,7 @@
     width: 100%;
     padding: 0 20px;
 }
+
 .hero-h-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -70,7 +71,6 @@
     z-index: 1;
     
 }
-
 
 .hero-mockup {
     display: flex;

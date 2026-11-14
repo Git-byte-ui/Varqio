@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="../CSS/base/typography.css">
     <link rel="stylesheet" href="../CSS/Global/navbar.css">
     <link rel="stylesheet" href="../CSS/Global/colors.css">
-    <link rel="stylesheet" href="../CSS/pages/contact.css">
     <link rel="stylesheet" href="../CSS/layout/footer.css">
     <link rel="stylesheet" href="../CSS/base/variables.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -81,12 +80,19 @@
                     <label for="login-email">Adresse e-mail</label>
                     <input type="text" id="login-email" name="email" placeholder="votre adresse e-mail">
                 </div>
-                <div class="login-group">
-                    <label for="login-password">Mot de passe</label>
-                    <input type="text" id="login-password" name="password" placeholder="••••••••">
-                </div>
+                <div class="login-grp-pw">                          <!-- login-grp-pw = login-group-password-->
+                    <div class="login-pw-row">                              <!-- pw = password -->
+                        <label for="login-password">Mot de passe</label>
+                        <a href="#" class="login-forgot">Mot de passe oublié ?</a>
+                    </div>
 
-                <a href="#" class="login-forgot">Mot de passe oublié ?</a>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" name="password" placeholder="votre mot de passe">
+                        <span class="toggle-password" onclick="togglePasswordVisibility()">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
 
                 <button type="submit" class="has-btn login-submit">
                     Se connecter
@@ -136,5 +142,21 @@
     <script src="../JS/menuButton.js"></script>
     <script src="../JS/scrollReveal.js"></script>
     <script src="../JS/scrollProgress.js"></script>
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('login-password');
+            const toggleIcon = document.querySelector('.toggle-password i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
 </body>
 </html>

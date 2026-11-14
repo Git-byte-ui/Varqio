@@ -3,21 +3,23 @@
     justify-content: space-between;
     align-items: center;
 
-    position: sticky;
+    position: fixed;
     top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+
     z-index: 100;
 
     width: min(1200px, calc(100% - 32px));
     height: 64px;
 
-    margin: 24px auto 0;
+    margin: 0;
     padding: 0 16px;
 
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 16px;
 
     background-color: rgba(248, 247, 250, 0.97);
-
     box-sizing: border-box;
 }
 
