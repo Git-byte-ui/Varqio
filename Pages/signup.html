@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="../CSS/Components/cards.css">
     <link rel="stylesheet" href="../CSS/Components/buttons.css">
     <link rel="stylesheet" href="../CSS/base/global.css">
-    <link rel="stylesheet" href="../CSS/pages/connexion.css">
+    <link rel="stylesheet" href="../CSS/pages/authentification.css">
+    <link rel="stylesheet" href="../CSS/pages/signup.css">
     <link rel="stylesheet" href="../CSS/base/typography.css">
     <link rel="stylesheet" href="../CSS/Global/navbar.css">
     <link rel="stylesheet" href="../CSS/Global/colors.css">
@@ -65,11 +66,123 @@
 
     </nav>
 
-    <div class="auth-text">
-        <h1 class="auth-h1">Slogan ?</h1>
-        <p class="auth-p">L'éspace où fondateurs et investisseurs construisent les entreprises de demain.</p>
+    <div class="auth-page">
+        <div class="auth-text">
+            <h1 class="auth-h1">Slogan ?</h1>
+            <p class="auth-p">L'éspace où fondateurs et investisseurs construisent les entreprises de demain.</p>
+        </div>
+        <div class="signup-card">
+            <div class="signup-header">
+                <h2 class="signup-h2">Créez votre profil</h2>
+                <p class="signup-p">Quelques informations suffisent pour mieux comprendre votre projet ou votre thèse d'investissement.</p>
+            </div>
+            <div class="signup-form">
+                <!-- Sélection du rôle -->
+                 <field class="role-selection">
+                    <legend>JE SUIS</legend>
+
+                    <div class="role-option">
+                        <input
+                        id="fondateur"
+                        name="role"
+                        type="radio"
+                        value="fondateur"
+                        checked
+                        />
+                        <label for="fondateur">Fondateur</label>
+
+                        <input 
+                        id="investisseur"
+                        name="role"
+                        type="radio"
+                        value="investisseur"
+                        />
+                        <label for="investisseur">Investisseur</label>
+                    </div>
+                 </field>
+                <!-- Information basique-->
+                <div class="form-row personnal-row"> 
+                    <div class="form-field">
+                        <label for="name">Nom Complet</label>
+                        <input 
+                        id="name"
+                        name="name"
+                        type="text"
+                        placeholder="Prénom Nom"
+                        autocomplete="name"
+                        required
+                        />
+                    </div>
+                    <div class="form-field">
+                        <label for="date-naissance">Date de naissance</label>
+                        <input 
+                        id="date-naissance"
+                        name="dateNaissance"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="dnaissance"
+                        placeholder="JJ/MM/AAAA"
+                        pattern="\d{2}/\d{2}/\d{4}"
+                        maxlength="10"
+                        required
+                        />
+                    </div>
+
+                </div>
+            </div>
+            <!-- champs fondateur -->
+            <div class="profil-fields founder-fields">
+                <div class="form-field">
+                    <label for="nom-startup">
+                        Nom de la startup <span>(facultatif)</span>
+                    </label>
+
+                    <input
+                    id="nom-startup"
+                    name="nomDeStartup"
+                    type="text"
+                    placeholder="Le nom de votre projet"
+                    autocomplete="organization"
+                    />
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="startup-stage">Stade de la startup</label>
+                        
+                        <select id="startup-stage" name="stageStartup">
+                            <option value="">Selectionner</option>
+                            <option value="idee">Idée</option>
+                            <option value="mvp">MVP</option>
+                            <option value="premiersRevenus">Premiers revenus</option>
+                            <option value="croissance">Croissance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="startup-industrue">Secteur</label>
+                        
+                        <select id="startup-stage" name="stageStartup">
+                            <option value="">Selectionner</option>
+                            <option value="saasEtB2B">Saas &amp; B2B</option>
+                            <option value="fintech">FinTech</option>
+                            <option value="Santé">Santé</option>
+                            <option value="climatEtImpact">Climat &amp; impacy</option>
+                            <option value="deeeptechEtIA">Deeptech &amp; IA</option>
+                            <option value="consoEtDistribution">Consommateur &amp; distribution</option>
+                            <option value="industrieEtMobilité">Inudstrie &amp; Mobilité</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="l-create-account">                                <!-- l = login (connexion) -->
+                <p>Pas encore membre ?</p>
+                <a href="#">Créer un compte</a>
+            </div>
+        </div>
     </div>
-    
     <script src="../JS/menuButton.js"></script>
     <script src="../JS/scrollReveal.js"></script>
     <script src="../JS/scrollProgress.js"></script>

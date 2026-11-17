@@ -216,6 +216,7 @@
     }
     
 }
+
 @media screen and (max-width: 360px) {
     .login-pw-row label {
         font-size: 0.72rem;
