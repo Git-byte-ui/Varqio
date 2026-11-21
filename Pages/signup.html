@@ -67,124 +67,241 @@
     </nav>
 
     <div class="auth-page">
-        <div class="auth-text">
+        <div class="auth-text reveal-left">
             <h1 class="auth-h1">Slogan ?</h1>
             <p class="auth-p">L'éspace où fondateurs et investisseurs construisent les entreprises de demain.</p>
         </div>
-        <div class="signup-card">
-            <div class="signup-header">
-                <h2 class="signup-h2">Créez votre profil</h2>
-                <p class="signup-p">Quelques informations suffisent pour mieux comprendre votre projet ou votre thèse d'investissement.</p>
-            </div>
-            <div class="signup-form">
-                <!-- Sélection du rôle -->
-                 <field class="role-selection">
-                    <legend>JE SUIS</legend>
+        <section class="signup-panel reveal-up reveal-delay">
+  <div class="signup-container">
+    <p class="eyebrow">REJOINDRE LE RÉSEAU PRIVÉ</p>
 
-                    <div class="role-option">
-                        <input
-                        id="fondateur"
-                        name="role"
-                        type="radio"
-                        value="fondateur"
-                        checked
-                        />
-                        <label for="fondateur">Fondateur</label>
+    <h1>Créez votre profil</h1>
 
-                        <input 
-                        id="investisseur"
-                        name="role"
-                        type="radio"
-                        value="investisseur"
-                        />
-                        <label for="investisseur">Investisseur</label>
-                    </div>
-                 </field>
-                <!-- Information basique-->
-                <div class="form-row personnal-row"> 
-                    <div class="form-field">
-                        <label for="name">Nom Complet</label>
-                        <input 
-                        id="name"
-                        name="name"
-                        type="text"
-                        placeholder="Prénom Nom"
-                        autocomplete="name"
-                        required
-                        />
-                    </div>
-                    <div class="form-field">
-                        <label for="date-naissance">Date de naissance</label>
-                        <input 
-                        id="date-naissance"
-                        name="dateNaissance"
-                        type="text"
-                        inputmode="numeric"
-                        autocomplete="dnaissance"
-                        placeholder="JJ/MM/AAAA"
-                        pattern="\d{2}/\d{2}/\d{4}"
-                        maxlength="10"
-                        required
-                        />
-                    </div>
+    <p class="intro">
+      Quelques informations suffisent pour mieux comprendre votre projet ou
+      votre thèse d'investissement.
+    </p>
 
-                </div>
-            </div>
-            <!-- champs fondateur -->
-            <div class="profil-fields founder-fields">
-                <div class="form-field">
-                    <label for="nom-startup">
-                        Nom de la startup <span>(facultatif)</span>
-                    </label>
+    <form class="signup-form" novalidate>
+      <!-- Séléction role -->
+      <fieldset class="role-selection">
+        <legend>Je suis</legend>
 
-                    <input
-                    id="nom-startup"
-                    name="nomDeStartup"
-                    type="text"
-                    placeholder="Le nom de votre projet"
-                    autocomplete="organization"
-                    />
-                </div>
-                <div class="form-row">
-                    <div class="form-field">
-                        <label for="startup-stage">Stade de la startup</label>
-                        
-                        <select id="startup-stage" name="stageStartup">
-                            <option value="">Selectionner</option>
-                            <option value="idee">Idée</option>
-                            <option value="mvp">MVP</option>
-                            <option value="premiersRevenus">Premiers revenus</option>
-                            <option value="croissance">Croissance</option>
-                        </select>
-                    </div>
+        <div class="role-options">
+          <input
+            id="founder"
+            name="role"
+            type="radio"
+            value="founder"
+            checked
+          />
+          <label for="founder">Fondateur</label>
 
-                    <div class="form-field">
-                        <label for="startup-industrue">Secteur</label>
-                        
-                        <select id="startup-stage" name="stageStartup">
-                            <option value="">Selectionner</option>
-                            <option value="saasEtB2B">Saas &amp; B2B</option>
-                            <option value="fintech">FinTech</option>
-                            <option value="Santé">Santé</option>
-                            <option value="climatEtImpact">Climat &amp; impacy</option>
-                            <option value="deeeptechEtIA">Deeptech &amp; IA</option>
-                            <option value="consoEtDistribution">Consommateur &amp; distribution</option>
-                            <option value="industrieEtMobilité">Inudstrie &amp; Mobilité</option>
-                            <option value="autre">Autre</option>
-                        </select>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="l-create-account">                                <!-- l = login (connexion) -->
-                <p>Pas encore membre ?</p>
-                <a href="#">Créer un compte</a>
-            </div>
+          <input
+            id="investor"
+            name="role"
+            type="radio"
+            value="investor"
+          />
+          <label for="investor">Investisseur</label>
         </div>
+
+        <!-- Info basique -->
+        <div class="form-row personal-row">
+          <div class="form-field">
+            <label for="name">Nom complet</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Sophie Marchand"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="birth-date">Date de naissance</label>
+            <input
+              id="birth-date"
+              name="birthDate"
+              type="text"
+              inputmode="numeric"
+              autocomplete="bday"
+              placeholder="JJ/MM/AAAA"
+              pattern="\d{2}/\d{2}/\d{4}"
+              maxlength="10"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Champs d'info fondateur -->
+        <div class="profile-fields founder-fields">
+          <div class="form-field">
+            <label for="startup-name">
+              Nom de la startup <span>(facultatif)</span>
+            </label>
+
+            <input
+              id="startup-name"
+              name="startupName"
+              type="text"
+              placeholder="Nom de votre projet"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="startup-stage">Stade de la startup</label>
+
+              <select id="startup-stage" name="startupStage">
+                <option value="" disabled selected>Sélectionner</option>
+                <option value="idea">Idée</option>
+                <option value="mvp">MVP / prototype</option>
+                <option value="early-revenue">Premiers revenus</option>
+                <option value="scaling">Croissance</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="startup-industry">Secteur</label>
+
+              <select id="startup-industry" name="startupIndustry">
+                <option value="" disabled selected>Sélectionner</option>
+                <option>SaaS &amp; B2B</option>
+                <option>Fintech</option>
+                <option>Santé</option>
+                <option>Climat &amp; impact</option>
+                <option>Deeptech &amp; IA</option>
+                <option>Consumer &amp; retail</option>
+                <option>Industrie &amp; mobilité</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Champs investisseur -->
+        <div class="profile-fields investor-fields">
+          <div class="form-field">
+            <label for="investor-type">Type d'investisseur</label>
+
+            <select id="investor-type" name="investorType">
+              <option value="" disabled selected>Sélectionner votre profil</option>
+              <option value="individual">Investisseur individuel</option>
+              <option value="business-angel">Business Angel</option>
+              <option value="vc">Fonds de capital-risque</option>
+              <option value="corporate">Corporate Venture</option>
+              <option value="syndicate">Syndicat d'investisseurs</option>
+              <option value="family-office">Family Office</option>
+              <option value="other">Autre</option>
+            </select>
+          </div>
+
+          <div class="industry-selection">
+            <p class="field-label">Secteurs privilégiés</p>
+            <p class="helper">Sélection multiple possible</p>
+
+            <div class="industry-options">
+              <input id="saas" name="industries" type="checkbox" value="saas" />
+              <label for="saas">SaaS &amp; B2B</label>
+
+              <input
+                id="fintech"
+                name="industries"
+                type="checkbox"
+                value="fintech"
+              />
+              <label for="fintech">Fintech</label>
+
+              <input
+                id="health"
+                name="industries"
+                type="checkbox"
+                value="health"
+              />
+              <label for="health">Santé</label>
+
+              <input
+                id="climate"
+                name="industries"
+                type="checkbox"
+                value="climate"
+              />
+              <label for="climate">Climat &amp; impact</label>
+
+              <input id="ai" name="industries" type="checkbox" value="ai" />
+              <label for="ai">Deeptech &amp; IA</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info compte  -->
+        <div class="form-field">
+          <label for="email">Adresse e-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="vous@entreprise.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="password">Mot de passe</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="8 caractères minimum"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="introduction">
+            Présentez-vous ou présentez votre équipe
+          </label>
+
+          <textarea
+            id="introduction"
+            name="introduction"
+            rows="4"
+            maxlength="600"
+            placeholder="Votre parcours, votre équipe et ce qui vous pousse à construire ce projet…"
+            required
+          ></textarea>
+
+          <p class="character-limit">600 caractères maximum</p>
+        </div>
+
+        <button class="submit-button" type="submit">
+          Rejoindre Varqio <span aria-hidden="true">→</span>
+        </button>
+      </fieldset>
+    </form>
+
+    <div class="separator">
+      <span></span>
     </div>
+
+
+    <p class="login-link">
+      Déjà membre ? <a href="/connexion">Se connecter</a>
+    </p>
+  </div>
+</section>
+
+
     <script src="../JS/menuButton.js"></script>
     <script src="../JS/scrollReveal.js"></script>
     <script src="../JS/scrollProgress.js"></script>
+    <script src="../JS/formValidation.js"></script>
 </body>
 </html>
