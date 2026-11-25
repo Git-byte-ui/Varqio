@@ -1,609 +1,284 @@
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Inscription - Varqio</title>
-
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="../CSS/Components/cards.css">
     <link rel="stylesheet" href="../CSS/Components/buttons.css">
     <link rel="stylesheet" href="../CSS/base/global.css">
-    <link rel="stylesheet" href="../CSS/pages/authentification.css">
     <link rel="stylesheet" href="../CSS/pages/signup.css">
+    <link rel="stylesheet" href="../CSS/pages/authentification.css">
     <link rel="stylesheet" href="../CSS/base/typography.css">
     <link rel="stylesheet" href="../CSS/Global/navbar.css">
     <link rel="stylesheet" href="../CSS/Global/colors.css">
     <link rel="stylesheet" href="../CSS/layout/footer.css">
     <link rel="stylesheet" href="../CSS/base/variables.css">
-
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 </head>
-
 <body>
-
     <div class="scroll-progress"></div>
-
-    <!-- Background lines -->
     <div class="bg-lines" aria-hidden="true">
-
         <svg class="bg-line bg-line-1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <path d="M -200 150 C 200 50, 500 250, 900 120 S 1600 180, 1900 80"
-                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+            <path d="M -200 150 C 200 50, 500 250, 900 120 S 1600 180, 1900 80" fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
         </svg>
-
         <svg class="bg-line bg-line-2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <path d="M -200 450 C 250 550, 600 350, 950 480 S 1650 400, 1900 500"
-                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+            <path d="M -200 450 C 250 550, 600 350, 950 480 S 1650 400, 1900 500" fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
         </svg>
-
         <svg class="bg-line bg-line-3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <path d="M -200 750 C 300 650, 650 820, 1000 700 S 1650 780, 1900 680"
-                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+            <path d="M -200 750 C 300 650, 650 820, 1000 700 S 1650 780, 1900 680" fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
         </svg>
-
     </div>
-
-
-    <!-- Navbar -->
     <nav class="navbar">
-
         <div>
             <a class="homeButton animHButton" href="../index.html">
-                <img src="../Assets/Varqio-logo-LightTheme.svg" class="logoImage" alt="Varqio logo">
+                <img src="../Assets/Varqio-logo-LightTheme.svg" class="logoImage" alt="Logo Varqio">
                 <span class="logo-text">Varqio</span>
             </a>
         </div>
-
         <div class="nav-links">
             <a href="../Pages/fondateurs.html" class="nvb-midlink">Fondateurs</a>
             <a href="../Pages/investisseurs.html" class="nvb-midlink">Investisseurs</a>
             <a href="../Pages/contact.html" class="nvb-midlink">Contact</a>
         </div>
-
         <div class="nav-actions">
-
             <div class="right-navbar">
-                <a class="connexion-btn" href="../Pages/connexion.html">Connexion</a>
+                <a class="request-button" href="../Pages/connexion.html">Connexion <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-
-            <button class="menu-button" aria-label="Open menu">
+            <button class="menu-button" aria-label="Ouvrir le menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-
         </div>
-
     </nav>
-
-
-    <!-- Main authentication page -->
-    <main class="auth-page">
-
-        <div class="auth-text reveal-left">
+    <main class="auth-page signup-page">
+        <div class="auth-text">
             <h1 class="auth-h1">Slogan ?</h1>
-
-            <p class="auth-p">
-                L'espace où fondateurs et investisseurs construisent les entreprises de demain.
-            </p>
+            <p class="auth-p">L'espace où fondateurs et investisseurs construisent les entreprises de demain.</p>
         </div>
-
-
-        <!-- Signup panel -->
-        <section class="signup-panel reveal-up reveal-delay">
-
-            <div class="signup-container">
-
-                <p class="eyebrow">REJOINDRE LE RÉSEAU PRIVÉ</p>
-
-                <h1>Créez votre profil</h1>
-
-                <p class="intro">
-                    Quelques informations suffisent pour mieux comprendre votre projet ou
-                    votre thèse d'investissement.
-                </p>
-
-
-                <form class="signup-form" novalidate>
-
-                    <!-- Role selection -->
-                    <fieldset class="role-selection">
-
-                        <legend>Je suis</legend>
-
-                        <div class="role-options">
-
-                            <input
-                                id="founder"
-                                name="role"
-                                type="radio"
-                                value="founder"
-                                checked
-                            />
-
-                            <label for="founder">Fondateur</label>
-
-
-                            <input
-                                id="investor"
-                                name="role"
-                                type="radio"
-                                value="investor"
-                            />
-
-                            <label for="investor">Investisseur</label>
-
-                        </div>
-
-
-                        <!-- Personal information -->
-                        <div class="form-row personal-row">
-
-                            <div class="form-field">
-
-                                <label for="name">Nom complet</label>
-
-                                <input
-                                    id="name"
-                                    name="name"
-                                    type="text"
-                                    placeholder="Sophie Marchand"
-                                    autocomplete="name"
-                                    required
-                                />
-
-                            </div>
-
-
-                            <div class="form-field">
-
-                                <label for="birth-date">Date de naissance</label>
-
-                                <input
-                                    id="birth-date"
-                                    name="birthDate"
-                                    type="text"
-                                    inputmode="numeric"
-                                    autocomplete="bday"
-                                    placeholder="JJ/MM/AAAA"
-                                    pattern="\d{2}/\d{2}/\d{4}"
-                                    maxlength="10"
-                                    required
-                                />
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Founder information -->
-                        <div class="profile-fields founder-fields">
-
-                            <div class="form-field">
-
-                                <label for="startup-name">
-                                    Nom de la startup <span>(facultatif)</span>
-                                </label>
-
-                                <input
-                                    id="startup-name"
-                                    name="startupName"
-                                    type="text"
-                                    placeholder="Nom de votre projet"
-                                    autocomplete="organization"
-                                />
-
-                            </div>
-
-
-                            <div class="form-row">
-
-                                <!-- Startup stage dropdown -->
-                                <div class="form-field">
-
-                                    <label for="startup-stage">Stade de la startup</label>
-
-                                    <div class="custom-select" id="startup-stage">
-
-                                        <input type="hidden" name="startupStage" value="">
-
-                                        <button
-                                            type="button"
-                                            class="select-trigger"
-                                            aria-haspopup="listbox"
-                                            aria-expanded="false"
-                                        >
-                                            <span class="selected-option">Sélectionner</span>
-                                            <span class="select-arrow">⌄</span>
-                                        </button>
-
-                                        <div class="select-options" role="listbox">
-
-                                            <button type="button" role="option" data-value="idea">
-                                                Idée
-                                            </button>
-
-                                            <button type="button" role="option" data-value="mvp">
-                                                MVP / prototype
-                                            </button>
-
-                                            <button type="button" role="option" data-value="early-revenue">
-                                                Premiers revenus
-                                            </button>
-
-                                            <button type="button" role="option" data-value="scaling">
-                                                Croissance
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                <!-- Startup industry dropdown -->
-                                <div class="form-field">
-
-                                    <label for="startup-industry">Secteur</label>
-
-                                    <div class="custom-select" id="startup-industry">
-
-                                        <input type="hidden" name="startupIndustry" value="">
-
-                                        <button
-                                            type="button"
-                                            class="select-trigger"
-                                            aria-haspopup="listbox"
-                                            aria-expanded="false"
-                                        >
-                                            <span class="selected-option">Sélectionner</span>
-                                            <span class="select-arrow">⌄</span>
-                                        </button>
-
-                                        <div class="select-options" role="listbox">
-
-                                            <button type="button" role="option" data-value="saas">
-                                                SaaS &amp; B2B
-                                            </button>
-
-                                            <button type="button" role="option" data-value="fintech">
-                                                Fintech
-                                            </button>
-
-                                            <button type="button" role="option" data-value="health">
-                                                Santé
-                                            </button>
-
-                                            <button type="button" role="option" data-value="climate">
-                                                Climat &amp; impact
-                                            </button>
-
-                                            <button type="button" role="option" data-value="ai">
-                                                Deeptech &amp; IA
-                                            </button>
-
-                                            <button type="button" role="option" data-value="consumer">
-                                                Consumer &amp; retail
-                                            </button>
-
-                                            <button type="button" role="option" data-value="industry">
-                                                Industrie &amp; mobilité
-                                            </button>
-
-                                            <button type="button" role="option" data-value="other">
-                                                Autre
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Investor information -->
-                        <div class="profile-fields investor-fields">
-
-                            <!-- Investor type dropdown -->
-                            <div class="form-field">
-
-                                <label for="investor-type">Type d'investisseur</label>
-
-                                <div class="custom-select" id="investor-type">
-
-                                    <input type="hidden" name="investorType" value="">
-
-                                    <button
-                                        type="button"
-                                        class="select-trigger"
-                                        aria-haspopup="listbox"
-                                        aria-expanded="false"
-                                    >
-                                        <span class="selected-option">Sélectionner votre profil</span>
-                                        <span class="select-arrow">⌄</span>
-                                    </button>
-
-                                    <div class="select-options" role="listbox">
-
-                                        <button type="button" role="option" data-value="individual">
-                                            Investisseur individuel
-                                        </button>
-
-                                        <button type="button" role="option" data-value="business-angel">
-                                            Business Angel
-                                        </button>
-
-                                        <button type="button" role="option" data-value="vc">
-                                            Fonds de capital-risque
-                                        </button>
-
-                                        <button type="button" role="option" data-value="corporate">
-                                            Corporate Venture
-                                        </button>
-
-                                        <button type="button" role="option" data-value="syndicate">
-                                            Syndicat d'investisseurs
-                                        </button>
-
-                                        <button type="button" role="option" data-value="family-office">
-                                            Family Office
-                                        </button>
-
-                                        <button type="button" role="option" data-value="other">
-                                            Autre
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- Preferred industries -->
-                            <div class="industry-selection">
-
-                                <p class="field-label">Secteurs privilégiés</p>
-
-                                <p class="helper">Sélection multiple possible</p>
-
-                                <div class="industry-options">
-
-                                    <input id="saas" name="industries" type="checkbox" value="saas">
-                                    <label for="saas">SaaS &amp; B2B</label>
-
-
-                                    <input id="fintech" name="industries" type="checkbox" value="fintech">
-                                    <label for="fintech">Fintech</label>
-
-
-                                    <input id="health" name="industries" type="checkbox" value="health">
-                                    <label for="health">Santé</label>
-
-
-                                    <input id="climate" name="industries" type="checkbox" value="climate">
-                                    <label for="climate">Climat &amp; impact</label>
-
-
-                                    <input id="ai" name="industries" type="checkbox" value="ai">
-                                    <label for="ai">Deeptech &amp; IA</label>
-
-
-                                    <input id="other-industry" name="industries" type="checkbox" value="other">
-                                    <label for="other-industry">Autre</label>
-
-
-                                    <div class="industry-other-field">
-                                        <input
-                                            type="text"
-                                            name="autreIndustrieDetail"
-                                            placeholder="Précisez le secteur"
-                                        >
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Account information -->
-                        <div class="form-field">
-
-                            <label for="email">Adresse e-mail</label>
-
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                placeholder="vous@entreprise.com"
-                                autocomplete="email"
-                                required
-                            />
-
-                        </div>
-
-
-                        <div class="form-field">
-
-                            <label for="password">Mot de passe</label>
-
-                            <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                placeholder="8 caractères minimum"
-                                autocomplete="new-password"
-                                minlength="8"
-                                required
-                            />
-
-                        </div>
-
-
-                        <div class="form-field">
-
-                            <label for="introduction">
-                                Présentez-vous ou présentez votre équipe
-                            </label>
-
-                            <textarea
-                                id="introduction"
-                                name="introduction"
-                                rows="4"
-                                maxlength="600"
-                                placeholder="Votre parcours, votre équipe et ce qui vous pousse à construire ce projet…"
-                                required
-                            ></textarea>
-
-                            <p class="character-limit">600 caractères maximum</p>
-
-                        </div>
-
-
-                        <!-- Submit -->
-                        <button class="submit-button" type="submit">
-                            Rejoindre Varqio
-                        </button>
-
-                    </fieldset>
-
-                </form>
-
-
-                <div class="separator">
-                    <span></span>
+        <section class="signup-card">
+            <div class="signup-content">
+                <div class="signup-header">
+                    <h2 class="signup-h2">Rejoignez Varqio.</h2>
+                    <p class="signup-p">Présentez-nous votre profil pour rejoindre notre réseau.</p>
                 </div>
-
-
-                <p class="login-link">
-                    Déjà membre ?
+                <form class="signup-form" id="formulaire-inscription" novalidate>
+                    <fieldset class="signup-fields">
+                        <legend>Je suis</legend>
+                        <div class="role-options">
+                            <input type="radio" id="profil-fondateur" name="typeProfil" value="fondateur" checked>
+                            <label for="profil-fondateur">Fondateur</label>
+                            <input type="radio" id="profil-investisseur" name="typeProfil" value="investisseur">
+                            <label for="profil-investisseur">Investisseur</label>
+                        </div>
+                        <div class="signup-group">
+                            <label for="nom-complet">Nom complet</label>
+                            <input type="text" id="nom-complet" name="nomComplet" placeholder="Votre nom complet" autocomplete="name" required>
+                        </div>
+                        <div class="signup-group">
+                            <label for="ville">Ville</label>
+                            <input type="text" id="ville" name="ville" placeholder="Votre ville" autocomplete="address-level2" required>
+                        </div>
+                        <div class="profile-fields founder-fields">
+                            <div class="signup-group">
+                                <label for="nom-startup">Nom de la startup <span>(facultatif)</span></label>
+                                <input type="text" id="nom-startup" name="nomStartup" placeholder="Nom de votre projet">
+                            </div>
+                            <div class="signup-group">
+                                <label>Stade de développement</label>
+                                <div class="custom-select" id="stade-startup">
+                                    <input type="hidden" name="stadeStartup" value="">
+                                    <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="selected-option">Sélectionner</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                    <div class="select-options" role="listbox">
+                                        <button type="button" role="option" data-value="idee">Idée</button>
+                                        <button type="button" role="option" data-value="prototype_mvp">MVP / prototype</button>
+                                        <button type="button" role="option" data-value="premiers_revenus">Premiers revenus</button>
+                                        <button type="button" role="option" data-value="croissance">Croissance</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="signup-group">
+                                <label>Secteur d'activité</label>
+                                <div class="custom-select" id="secteur-startup">
+                                    <input type="hidden" name="secteurStartup" value="">
+                                    <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="selected-option">Sélectionner</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                    <div class="select-options" role="listbox">
+                                        <button type="button" role="option" data-value="saas_b2b">SaaS &amp; B2B</button>
+                                        <button type="button" role="option" data-value="fintech">Fintech</button>
+                                        <button type="button" role="option" data-value="sante">Santé</button>
+                                        <button type="button" role="option" data-value="climat_impact">Climat &amp; impact</button>
+                                        <button type="button" role="option" data-value="deeptech_ia">Deeptech &amp; IA</button>
+                                        <button type="button" role="option" data-value="commerce_consommation">Commerce &amp; consommation</button>
+                                        <button type="button" role="option" data-value="industrie_mobilite">Industrie &amp; mobilité</button>
+                                        <button type="button" role="option" data-value="autre">Autre</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="signup-group">
+                                <label for="presentation-projet">Présentation du projet</label>
+                                <textarea id="presentation-projet" name="presentationProjet" rows="4" maxlength="600" placeholder="Présentez brièvement votre projet et le problème que vous souhaitez résoudre." required></textarea>
+                                <span class="field-hint">600 caractères maximum</span>
+                            </div>
+                            <div class="signup-group">
+                                <label for="site-web">Site web <span>(facultatif)</span></label>
+                                <input type="url" id="site-web" name="siteWeb" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div class="profile-fields investor-fields">
+                            <div class="signup-group">
+                                <label>Type d'investisseur</label>
+                                <div class="custom-select" id="type-investisseur">
+                                    <input type="hidden" name="typeInvestisseur" value="">
+                                    <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="selected-option">Sélectionner</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                    <div class="select-options" role="listbox">
+                                        <button type="button" role="option" data-value="individuel">Investisseur individuel</button>
+                                        <button type="button" role="option" data-value="business_angel">Business Angel</button>
+                                        <button type="button" role="option" data-value="capital_risque">Fonds de capital-risque</button>
+                                        <button type="button" role="option" data-value="investissement_corporate">Corporate Venture</button>
+                                        <button type="button" role="option" data-value="syndicat_investisseurs">Syndicat d'investisseurs</button>
+                                        <button type="button" role="option" data-value="family_office">Family Office</button>
+                                        <button type="button" role="option" data-value="autre">Autre</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="signup-group">
+                                <label>Secteurs privilégiés</label>
+                                <span class="field-hint">Plusieurs choix possibles</span>
+                                <div class="industry-options">
+                                    <input type="checkbox" id="secteur-saas" name="secteursPreferes" value="saas_b2b">
+                                    <label for="secteur-saas">SaaS &amp; B2B</label>
+                                    <input type="checkbox" id="secteur-fintech" name="secteursPreferes" value="fintech">
+                                    <label for="secteur-fintech">Fintech</label>
+                                    <input type="checkbox" id="secteur-sante" name="secteursPreferes" value="sante">
+                                    <label for="secteur-sante">Santé</label>
+                                    <input type="checkbox" id="secteur-climat" name="secteursPreferes" value="climat_impact">
+                                    <label for="secteur-climat">Climat &amp; impact</label>
+                                    <input type="checkbox" id="secteur-deeptech" name="secteursPreferes" value="deeptech_ia">
+                                    <label for="secteur-deeptech">Deeptech &amp; IA</label>
+                                    <input type="checkbox" id="secteur-autre" name="secteursPreferes" value="autre">
+                                    <label for="secteur-autre">Autre</label>
+                                </div>
+                            </div>
+                            <div class="signup-group">
+                                <label>Stades recherchés</label>
+                                <span class="field-hint">Plusieurs choix possibles</span>
+                                <div class="industry-options">
+                                    <input type="checkbox" id="stade-idee" name="stadesPreferes" value="idee">
+                                    <label for="stade-idee">Idée</label>
+                                    <input type="checkbox" id="stade-mvp" name="stadesPreferes" value="prototype_mvp">
+                                    <label for="stade-mvp">MVP / prototype</label>
+                                    <input type="checkbox" id="stade-revenus" name="stadesPreferes" value="premiers_revenus">
+                                    <label for="stade-revenus">Premiers revenus</label>
+                                    <input type="checkbox" id="stade-croissance" name="stadesPreferes" value="croissance">
+                                    <label for="stade-croissance">Croissance</label>
+                                </div>
+                            </div>
+                            <div class="signup-group">
+                                <label>Ticket d'investissement habituel</label>
+                                <div class="custom-select" id="ticket-habituel">
+                                    <input type="hidden" name="ticketHabituel" value="">
+                                    <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="selected-option">Sélectionner</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                    <div class="select-options" role="listbox">
+                                        <button type="button" role="option" data-value="moins_25k">Moins de 25 000 €</button>
+                                        <button type="button" role="option" data-value="25k_100k">25 000 € – 100 000 €</button>
+                                        <button type="button" role="option" data-value="100k_500k">100 000 € – 500 000 €</button>
+                                        <button type="button" role="option" data-value="500k_1m">500 000 € – 1 M€</button>
+                                        <button type="button" role="option" data-value="plus_1m">Plus de 1 M€</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="signup-group">
+                            <label for="lien-linkedin">Profil LinkedIn <span>(facultatif)</span></label>
+                            <input type="url" id="lien-linkedin" name="lienLinkedIn" placeholder="https://linkedin.com/in/...">
+                        </div>
+                        <div class="signup-group">
+                            <label for="adresse-email">Adresse e-mail</label>
+                            <input type="email" id="adresse-email" name="adresseEmail" placeholder="votre adresse e-mail" autocomplete="email" required>
+                        </div>
+                        <div class="signup-group">
+                            <label for="mot-de-passe">Mot de passe</label>
+                            <div class="password-container">
+                                <input type="password" id="mot-de-passe" name="motDePasse" placeholder="8 caractères minimum" autocomplete="new-password" minlength="8" required>
+                                <button type="button" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="signup-group">
+                            <label for="confirmation-mot-de-passe">Confirmer le mot de passe</label>
+                            <div class="password-container">
+                                <input type="password" id="confirmation-mot-de-passe" name="confirmationMotDePasse" placeholder="Confirmez votre mot de passe" autocomplete="new-password" minlength="8" required>
+                                <button type="button" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="has-btn signup-submit">Envoyer ma candidature</button>
+                    </fieldset>
+                </form>
+                <div class="signup-create-account">
+                    <p>Déjà membre ?</p>
                     <a href="../Pages/connexion.html">Se connecter</a>
-                </p>
-
+                </div>
             </div>
-
         </section>
-
     </main>
-
-
-    <!-- Code pour dropdown -->
-    <script>
-
-        const customDropdowns = document.querySelectorAll(".custom-select");
-
-        customDropdowns.forEach(dropdown => {
-
-            const trigger = dropdown.querySelector(".select-trigger");
-            const options = dropdown.querySelectorAll(".select-options button");
-            const selectedText = dropdown.querySelector(".selected-option");
-            const hiddenInput = dropdown.querySelector('input[type="hidden"]');
-
-            // Ouvre ou ferme le dropdown
-            trigger.addEventListener("click", () => {
-
-                const isOpen = dropdown.classList.contains("open");
-
-                // Ferme tous les dropdowns
-                customDropdowns.forEach(otherDropdown => {
-                    otherDropdown.classList.remove("open");
-                    otherDropdown.querySelector(".select-trigger")
-                        .setAttribute("aria-expanded", "false");
-                });
-
-                // Ouvre si fermé
-                if (!isOpen) {
-                    dropdown.classList.add("open");
-                    trigger.setAttribute("aria-expanded", "true");
-                }
-
-            });
-
-
-            // Sélecter une option
-            options.forEach(option => {
-
-                option.addEventListener("click", () => {
-
-                    selectedText.textContent = option.textContent.trim();
-
-                    hiddenInput.value = option.dataset.value;
-
-                    dropdown.classList.remove("open");
-
-                    trigger.setAttribute("aria-expanded", "false");
-
-                });
-
-            });
-
-        });
-
-
-        // ferme dropdown quand clique dehors
-        document.addEventListener("click", event => {
-
-            customDropdowns.forEach(dropdown => {
-
-                if (!dropdown.contains(event.target)) {
-
-                    dropdown.classList.remove("open");
-
-                    dropdown.querySelector(".select-trigger")
-                        .setAttribute("aria-expanded", "false");
-
-                }
-
-            });
-
-        });
-
-
-        // ferme dropdown avec ESCAPE
-        document.addEventListener("keydown", event => {
-
-            if (event.key === "Escape") {
-
-                customDropdowns.forEach(dropdown => {
-
-                    dropdown.classList.remove("open");
-
-                    dropdown.querySelector(".select-trigger")
-                        .setAttribute("aria-expanded", "false");
-
-                });
-
-            }
-
-        });
-
-    </script>
-
-
-    <!-- Existing JavaScript -->
+    <footer class="size-footer reveal">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="../Assets/Varqio-logo-LightTheme.svg" class="logoImage" alt="Logo Varqio">
+                    <span class="footer-logo-text">Varqio</span>
+                </div>
+                <p class="footer-tagline">La plateforme de mise en relation entre investisseurs et fondateurs vérifiés.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Plateforme</h4>
+                    <a href="#">À propos</a>
+                    <a href="../Pages/investisseurs.html">Investisseurs</a>
+                    <a href="#">Processus</a>
+                    <a href="#">Tarifs</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pour les fondateurs</h4>
+                    <a href="#">Postuler</a>
+                    <a href="#">Certification</a>
+                    <a href="../Pages/contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Varqio. Tous droits réservés.</p>
+            <div class="footer-legal">
+                <a href="#">Confidentialité</a>
+                <a href="#">Conditions</a>
+            </div>
+        </div>
+    </footer>
     <script src="../JS/menuButton.js"></script>
     <script src="../JS/scrollReveal.js"></script>
     <script src="../JS/scrollProgress.js"></script>
+    <script src="../JS/customSelect.js"></script>
     <script src="../JS/formValidation.js"></script>
-
+    <script type="module" src="../JS/signup.js"></script>
 </body>
 </html>
