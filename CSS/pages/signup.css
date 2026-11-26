@@ -23,6 +23,7 @@
     font-size: clamp(2.6rem, 6vw + 1rem, 6rem);
     color: black;
 }
+
 .auth-p {
     width: 90%;
     max-width: 600px;
@@ -34,6 +35,7 @@
     font-weight: 500;
     font-family: 'Inter', sans-serif;
 }
+
 .signup-card {
     display: flex;
     flex-direction: column;
@@ -45,16 +47,19 @@
     background: #edf2fc;
     padding: 125px 40px 60px;
 }
+
 .signup-content {
     width: 100%;
     max-width: 400px;
 }
+
 .signup-header {
     display: flex;
     flex-direction: column;
     gap: 5px;
     margin-bottom: 38px;
 }
+
 .signup-h2 {
     max-width: 380px;
     margin: 0 0 8px;
@@ -63,6 +68,7 @@
     line-height: 1;
     color: #000;
 }
+
 .signup-p {
     width: 90%;
     max-width: 600px;
@@ -74,9 +80,11 @@
     font-weight: 500;
     font-family: 'Inter', sans-serif;
 }
+
 .signup-form {
     width: 100%;
 }
+
 .signup-fields {
     width: 100%;
     min-width: 0;
@@ -96,12 +104,14 @@
     gap: 9px;
     margin-bottom: 20px;
 }
+
 .role-options input,
 .industry-options input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
+
 .role-options label {
     display: flex;
     justify-content: center;
@@ -128,6 +138,7 @@
     outline: 2px solid #0F4310;
     outline-offset: 3px;
 }
+
 .signup-group {
     display: flex;
     flex-direction: column;
@@ -145,6 +156,7 @@
     font-size: 0.75rem;
     font-weight: 400;
 }
+
 .signup-group input,
 .signup-group textarea {
     width: 100%;
@@ -162,28 +174,35 @@
 .signup-group input {
     min-height: 44px;
 }
+
 .signup-group textarea {
     min-height: 105px;
     resize: vertical;
     line-height: 1.5;
 }
+
 .signup-group input:focus,
 .signup-group textarea:focus {
     border-color: #0F4310;
 }
+
 .signup-group input::placeholder,
 .signup-group textarea::placeholder {
     color: #858585;
 }
+
 .profile-fields {
     display: none;
 }
+
 .signup-fields:has(#profil-fondateur:checked) .founder-fields {
     display: block;
 }
+
 .signup-fields:has(#profil-investisseur:checked) .investor-fields {
     display: block;
 }
+
 .field-hint {
     color: #777f78;
     font-family: 'Inter', sans-serif;
@@ -209,18 +228,22 @@
     text-align: left;
     cursor: pointer;
 }
+
 .select-trigger:focus-visible {
     outline: 2px solid #0F4310;
     outline-offset: 2px;
 }
+
 .select-trigger i {
     color: #454b45;
     font-size: 0.75rem;
     transition: transform 0.2s ease;
 }
+
 .custom-select.open .select-trigger i {
     transform: rotate(180deg);
 }
+
 .select-options {
     position: absolute;
     top: calc(100% + 6px);
@@ -238,9 +261,11 @@
     background: #fff;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
+
 .custom-select.open .select-options {
     display: flex;
 }
+
 .select-options button {
     width: 100%;
     padding: 10px 12px;
@@ -256,12 +281,14 @@
 .select-options button:hover {
     background: rgba(15, 67, 16, 0.07);
 }
+
 .industry-options {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
     margin-top: 4px;
 }
+
 .industry-options label {
     display: inline-flex;
     align-items: center;

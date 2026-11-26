@@ -72,14 +72,14 @@
             <p class="auth-p">L'éspace où fondateurs et investisseurs construisent les entreprises de demain.</p>
         </div>
         <div class="login-card">
-            <div class="login-header">
+            <div class="login-header reveal">
                 <h2 class="login-h2">Content de vous revoir.</h2>
                 <p class="login-p">Accédez à votre espace Varqio.</p>
             </div>
-            <form class="login-form" id="login-form">
+            <form class="login-form reveal reveal-delay" id="login-form">
                 <div class="login-group">
                     <label for="login-email">Adresse e-mail</label>
-                    <input type="text" id="login-email" name="email" placeholder="votre adresse e-mail" required>
+                    <input type="text" id="login-email" name="email" placeholder="votre adresse e-mail">
                 </div>
                 <div class="login-grp-pw">                          <!-- login-grp-pw = login-group-password-->
                     <div class="login-pw-row">                              <!-- pw = password -->
@@ -88,7 +88,7 @@
                     </div>
 
                     <div class="password-wrapper">
-                        <input type="password" id="login-password" name="password" placeholder="votre mot de passe" required>
+                        <input type="password" id="login-password" name="password" placeholder="votre mot de passe">
                         <span class="toggle-password" onclick="togglePasswordVisibility()">
                             <i class="fa-solid fa-eye"></i>
                         </span>
@@ -99,7 +99,7 @@
                     Se connecter
                 </button>
             </form>
-            <div class="l-create-account">                                <!-- l = login (connexion) -->
+            <div class="l-create-account reveal reveal-delay">                                <!-- l = login (connexion) -->
                 <p>Pas encore membre ?</p>
                 <a href="../Pages/signup.html">Créer un compte</a>
             </div>

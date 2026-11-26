@@ -1,147 +1,115 @@
 
-import { auth, db } from "./firebase.js";
+import { auth } from "./firebase.js";
 import {
-    createUserWithEmailAndPassword,
-    updateProfile,
-    deleteUser
+    signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
-    doc,
-    setDoc,
-    serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const form = document.querySelector("#formulaire-inscription");
+const form = document.querySelector("#login-form");
 
-document.querySelectorAll(".password-toggle").forEach(button => {
-    button.addEventListener("click", () => {
-        const container = button.closest(".password-container");
-        const input = container.querySelector("input");
-        const icon = button.querySelector("i");
-        const isHidden = input.type === "password";
+const emailInput = form.querySelector("#login-email");
+const passwordInput = form.querySelector("#login-password");
+const submitButton = form.querySelector('[type="submit"]');
 
-        input.type = isHidden ? "text" : "password";
-        icon.classList.toggle("fa-eye", !isHidden);
-        icon.classList.toggle("fa-eye-slash", isHidden);
-        button.setAttribute("aria-label", isHidden ? "Masquer le mot de passe" : "Afficher le mot de passe");
-        button.setAttribute("aria-pressed", String(isHidden));
+function supprimerErreur(champ) {
+    const groupe = champ.closest(".login-group, .login-grp-pw");
+    if (!groupe) return;
+
+    groupe.querySelector(".error-message")?.remove();
+    champ.classList.remove("input-error");
+    champ.removeAttribute("aria-invalid");
+    champ.removeAttribute("aria-describedby");
+}
+
+function afficherErreur(champ, message) {
+    supprimerErreur(champ);
+
+    const groupe = champ.closest(".login-group, .login-grp-pw");
+    if (!groupe) return;
+
+    const erreur = document.createElement("span");
+    erreur.className = "error-message";
+    erreur.textContent = message;
+    erreur.id = `${champ.id}-erreur`;
+
+    champ.classList.add("input-error");
+    champ.setAttribute("aria-invalid", "true");
+    champ.setAttribute("aria-describedby", erreur.id);
+
+    groupe.appendChild(erreur);
+}
+
+[emailInput, passwordInput].forEach(champ => {
+    champ.addEventListener("input", () => {
+        supprimerErreur(champ);
     });
 });
 
-if (form) {
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
+form.addEventListener("submit", async event => {
+    event.preventDefault();
 
-        const formData = new FormData(form);
-        const email = formData.get("adresseEmail")?.trim();
-        const password = formData.get("motDePasse");
-        const confirmation = formData.get("confirmationMotDePasse");
-        const nomComplet = formData.get("nomComplet")?.trim();
-        const ville = formData.get("ville")?.trim();
-        const typeProfil = formData.get("typeProfil");
+    supprimerErreur(emailInput);
+    supprimerErreur(passwordInput);
 
-        if (!email || !password || !confirmation || !nomComplet || !ville || !typeProfil) {
-            alert("Veuillez remplir tous les champs obligatoires.");
-            return;
-        }
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
-        if (password.length < 8) {
-            alert("Votre mot de passe doit contenir au moins 8 caractères.");
-            return;
-        }
+    let valide = true;
 
-        if (password !== confirmation) {
-            alert("Les deux mots de passe ne correspondent pas.");
-            return;
-        }
+    if (!email) {
+        afficherErreur(emailInput, "Veuillez saisir votre adresse e-mail.");
+        valide = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        afficherErreur(emailInput, "Veuillez entrer une adresse e-mail valide.");
+        valide = false;
+    }
 
-        if (typeProfil === "fondateur") {
-            if (!formData.get("stadeStartup") || !formData.get("secteurStartup") || !formData.get("presentationProjet")?.trim()) {
-                alert("Veuillez compléter les informations de votre projet.");
-                return;
-            }
-        }
+    if (!password) {
+        afficherErreur(passwordInput, "Veuillez saisir votre mot de passe.");
+        valide = false;
+    }
 
-        if (typeProfil === "investisseur") {
-            if (!formData.get("typeInvestisseur") || !formData.get("ticketHabituel")) {
-                alert("Veuillez compléter les informations de votre profil investisseur.");
-                return;
-            }
-        }
+    if (!valide) return;
 
-        const donnees = Object.fromEntries(formData.entries());
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Connexion en cours...";
+    }
 
-        donnees.nomComplet = nomComplet;
-        donnees.ville = ville;
-        donnees.secteursPreferes = formData.getAll("secteursPreferes");
-        donnees.stadesPreferes = formData.getAll("stadesPreferes");
+    try {
+        const userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
-        delete donnees.motDePasse;
-        delete donnees.confirmationMotDePasse;
+        const user = userCredential.user;
 
-        if (typeProfil === "fondateur") {
-            delete donnees.typeInvestisseur;
-            delete donnees.secteursPreferes;
-            delete donnees.stadesPreferes;
-            delete donnees.ticketHabituel;
+        console.log("Connexion réussie :", user.uid);
+
+        window.location.href = "../Pages/dashboard.html";
+
+    } catch (error) {
+        console.error("Erreur de connexion :", error);
+        console.error("Code :", error.code);
+        console.error("Message :", error.message);
+
+        if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
+        ) {
+            afficherErreur(passwordInput, "Email ou mot de passe incorrect.");
+        } else if (error.code === "auth/invalid-email") {
+            afficherErreur(emailInput, "Veuillez entrer une adresse e-mail valide.");
+        } else if (error.code === "auth/too-many-requests") {
+            afficherErreur(passwordInput, "Trop de tentatives. Veuillez réessayer plus tard.");
         } else {
-            delete donnees.nomStartup;
-            delete donnees.stadeStartup;
-            delete donnees.secteurStartup;
-            delete donnees.presentationProjet;
-            delete donnees.siteWeb;
+            afficherErreur(passwordInput, "Une erreur est survenue. Veuillez réessayer.");
         }
 
-        let utilisateurCree = null;
-        const bouton = form.querySelector('[type="submit"]');
-
-        if (bouton) bouton.disabled = true;
-
-        try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            utilisateurCree = userCredential.user;
-
-            await updateProfile(utilisateurCree, {
-                displayName: nomComplet
-            });
-
-            await setDoc(doc(db, "applications", utilisateurCree.uid), {
-                ...donnees,
-                uid: utilisateurCree.uid,
-                adresseEmail: utilisateurCree.email,
-                statut: "en_attente",
-                dateCandidature: serverTimestamp()
-            });
-
-            alert("Votre candidature a bien été envoyée !");
-            window.location.href = "../Pages/candidature-envoyee.html";
-
-        } catch (error) {
-            console.error("Erreur Firebase :", error);
-            console.error("Code :", error.code);
-            console.error("Message :", error.message);
-
-            if (error.code === "auth/email-already-in-use") {
-                alert("Cette adresse email possède déjà un compte.");
-            } else if (error.code === "auth/weak-password") {
-                alert("Votre mot de passe est trop faible.");
-            } else if (error.code === "auth/invalid-email") {
-                alert("Votre adresse email n'est pas valide.");
-            } else if (error.code === "permission-denied" || error.code === "firestore/permission-denied") {
-                alert("Une erreur de permission est survenue. Veuillez réessayer.");
-            } else {
-                alert("Une erreur est survenue lors de l'envoi de votre candidature. Veuillez réessayer.");
-            }
-
-            if (utilisateurCree) {
-                try {
-                    await deleteUser(utilisateurCree);
-                } catch (deleteError) {
-                    console.error("Impossible de supprimer le compte créé :", deleteError);
-                }
-            }
-
-            if (bouton) bouton.disabled = false;
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "Se connecter";
         }
-    });
-}
+    }
+});
