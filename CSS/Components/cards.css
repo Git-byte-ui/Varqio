@@ -617,7 +617,6 @@
 .brand-select option:hover,
 .brand-select option:checked {
     background-color: rgba(15, 67, 16, 0.08);
-    color: #0F4310;
 }
 
 .brand-select::picker-icon {

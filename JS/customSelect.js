@@ -1,56 +1,60 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".custom-select").forEach(select => {
-        const trigger = select.querySelector(".select-trigger");
-        const options = select.querySelector(".select-options");
-        const value = select.querySelector(".select-value");
-        const hiddenInput = select.querySelector("input[type='hidden']");
+document.querySelectorAll(".custom-select").forEach(select => {
+    const trigger = select.querySelector(".select-trigger");
+    const options = select.querySelector(".select-options");
+    const input = select.querySelector('input[type="hidden"]');
+    const selectedOption = select.querySelector(".selected-option");
 
-        if (!trigger || !options || !value || !hiddenInput) {
-            return;
+    if (!trigger || !options || !input || !selectedOption) return;
+
+    trigger.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const wasOpen = select.classList.contains("open");
+
+        document.querySelectorAll(".custom-select.open").forEach(other => {
+            other.classList.remove("open");
+            other.querySelector(".select-trigger")?.setAttribute("aria-expanded", "false");
+        });
+
+        if (!wasOpen) {
+            select.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
         }
+    });
 
-        trigger.addEventListener("click", event => {
+    options.querySelectorAll("button[data-value]").forEach(option => {
+        option.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
 
-            const isOpen = select.classList.contains("open");
+            input.value = option.dataset.value;
+            selectedOption.textContent = option.textContent.trim();
+            selectedOption.style.color = "#14170F";
 
-            document.querySelectorAll(".custom-select").forEach(other => {
-                other.classList.remove("open");
-                other.querySelector(".select-trigger").setAttribute("aria-expanded", "false");
-            });
-
-            if (!isOpen) {
-                select.classList.add("open");
-                trigger.setAttribute("aria-expanded", "true");
-            }
-        });
-
-        options.querySelectorAll("button[role='option']").forEach(option => {
-            option.addEventListener("click", event => {
-                event.preventDefault();
-                event.stopPropagation();
-
-                value.textContent = option.textContent.trim();
-                hiddenInput.value = option.dataset.value;
-
-                options.querySelectorAll("button[role='option']").forEach(item => {
-                    item.classList.remove("selected");
-                });
-
-                option.classList.add("selected");
-
-                select.classList.remove("open");
-                trigger.setAttribute("aria-expanded", "false");
-            });
-        });
-    });
-
-    document.addEventListener("click", () => {
-        document.querySelectorAll(".custom-select").forEach(select => {
             select.classList.remove("open");
-            select.querySelector(".select-trigger").setAttribute("aria-expanded", "false");
+            trigger.setAttribute("aria-expanded", "false");
+
+            input.dispatchEvent(new Event("change", { bubbles: true }));
         });
     });
+});
+
+document.addEventListener("click", event => {
+    document.querySelectorAll(".custom-select.open").forEach(select => {
+        if (!select.contains(event.target)) {
+            select.classList.remove("open");
+            select.querySelector(".select-trigger")?.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".custom-select.open").forEach(select => {
+            select.classList.remove("open");
+            select.querySelector(".select-trigger")?.setAttribute("aria-expanded", "false");
+        });
+    }
 });

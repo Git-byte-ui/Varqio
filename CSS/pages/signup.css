@@ -255,7 +255,6 @@
 }
 .select-options button:hover {
     background: rgba(15, 67, 16, 0.07);
-    color: #0F4310;
 }
 .industry-options {
     display: flex;
