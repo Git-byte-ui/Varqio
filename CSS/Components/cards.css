@@ -642,3 +642,41 @@
     }   
 }
 
+
+.s-why-us-card {
+    width:100%;
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.swu-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    
+}
+
+.swu-top {
+    padding: 30px 30px 20px;   
+    border-radius: 30px 30px 0 0 ;
+
+    border: 1px solid rgba(0, 0, 0, 0.2)
+}
+
+.swu-middle {
+    padding: 20px 30px 20px;
+
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    
+}
+
+.swu-bottom {
+    padding: 20px 30px 30px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+
+    border-radius: 0 0 30px 30px ;
+}
