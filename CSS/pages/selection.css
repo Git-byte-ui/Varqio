@@ -21,6 +21,27 @@
     justify-content: center;
     align-items: center;
 
-    gap: 4rem;
+    gap: 2rem;
+}
+
+.swu-text p {
+    max-width: 70%;
+
+    margin: 0;
+
+    font-size: 1.05rem;
+    line-height: 1.3;
+
+    color: var(--mutée);
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.swu-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
 }
 
