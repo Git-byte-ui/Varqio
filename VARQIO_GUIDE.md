@@ -13,7 +13,7 @@ Varqio est une platerfome française (pour l'instant) connectant des fondateurs 
 
 ### Couleurs
 - Vert "primaire" : #0F4310
-- Bleu : #4D6E9E
+- Bleu : #4D6E9Eq
 - Fond : #FAFAFA 
 - Bleu clair : #EDF2FC
 

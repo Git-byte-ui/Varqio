@@ -90,7 +90,6 @@ h2 {
 }
 
 .ii-row h2 {
-    font-family: 'Bricolage Grotesque', sans-serif;
     font-size: clamp(1.6rem, 2.5vw, 2.2rem);
     font-weight: 800;
     color: #0F4310;
