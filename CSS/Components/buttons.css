@@ -226,3 +226,41 @@
 .has-btn:hover i {
     transform: translate(6px, 0);
 }
+
+.selection-rej-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 300px;
+    height: 50px;
+    padding: 0 22px;
+    width: min(300px, 100%);
+    max-width: 100%;
+
+    
+    text-align: center;
+
+
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+
+    background-color: #0F4310;
+    color: white;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.selection-rej-btn:hover {
+    background-color: var(--couleur-main1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -6px var(--couleur-maindeep1);
+}
