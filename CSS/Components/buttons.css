@@ -75,6 +75,7 @@
     background-color: #0F4310;
     color: white;
     border: none;
+    text-decoration: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 
     cursor: pointer;
@@ -99,6 +100,7 @@
     background-color: #b6bbbdcc;
     border: 2px solid rgb(85, 80, 80);
     cursor: pointer;
+    text-decoration: none;
 
     border-color: rgba(20, 23, 15, 0.2);
     color: var(--encre);
@@ -109,6 +111,7 @@
     border-color: var(--couleur-maindeep1);
     color: var(--couleur-maindeep1);
     transform: translateY(-2px);
+    text-decoration: none;
 }
 
 .investisseur-btn,
@@ -172,6 +175,7 @@
     background-color: #376239;
     color: white;
     font-weight: 600;
+    text-decoration: none;
    
     border-radius: 10px;
     border:none;
@@ -208,6 +212,7 @@
     font-family: 'Bricolage Grotesque', sans-serif;
     font-weight: 600;
     font-size: 1rem;
+    text-decoration: none;
 
     cursor: pointer;
     transition: background-color 0.5s ease 0.1s, transform 0.5s ease 0.1s;
@@ -255,6 +260,7 @@
 
     text-decoration: none;
     cursor: pointer;
+    text-decoration: none;
 
     transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
 }

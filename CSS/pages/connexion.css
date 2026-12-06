@@ -23,29 +23,6 @@
     text-align:left;
 }
 
-
-.auth-h1 {
-    font-weight: 800;
-    text-align: left;
-    font-size: clamp(2.6rem, 6vw + 1rem, 6rem);
-    color: black;
-}
-
-.auth-p {
-    width: 90%;
-    max-width: 600px;
-
-    margin: 0;
-
-    text-align: left;
-    font-size: 1.05rem;
-    line-height: 1.65;
-
-    color: var(--mutée);
-    font-weight: 500;
-    font-family: 'Inter', sans-serif;
-}
-
 .password-wrapper {
     position: relative;
     width:100%;
