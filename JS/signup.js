@@ -253,7 +253,7 @@ form.addEventListener("submit", async event => {
 
         await setDoc(doc(db, "applications", user.uid), donnees);
 
-        window.location.href = "../application/candidature-envoyee.html";
+        window.location.href = "../candidatures/candidature-envoyee.html";
 
     } catch (error) {
         console.error("Erreur d'inscription :", error);

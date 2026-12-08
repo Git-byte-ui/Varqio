@@ -1,6 +1,13 @@
 
-import { auth } from "./firebase.js";
-import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { auth, db } from "./firebase.js";
+import {
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const form = document.querySelector("#login-form");
 const emailInput = form.querySelector("#login-email");
@@ -33,6 +40,13 @@ function afficherErreur(champ, message) {
     champ.setAttribute("aria-describedby", erreur.id);
 
     groupe.appendChild(erreur);
+}
+
+function reinitialiserBouton() {
+    if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Se connecter";
+    }
 }
 
 [emailInput, passwordInput].forEach(champ => {
@@ -71,9 +85,45 @@ form.addEventListener("submit", async event => {
 
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        window.location.href = "../Pages/dashboard.html";
+        const user = userCredential.user;
+
+        let candidature;
+
+        try {
+            candidature = await getDoc(doc(db, "applications", user.uid));
+        } catch (error) {
+            await signOut(auth);
+            throw error;
+        }
+
+        if (!candidature.exists()) {
+            await signOut(auth);
+            afficherErreur(emailInput, "Aucune candidature n'est associée à ce compte.");
+            reinitialiserBouton();
+            return;
+        }
+
+        const statut = candidature.data().statut;
+
+        if (statut === "accepte") {
+            window.location.href = "../application/dashboard.html";
+        } else if (statut === "en_attente") {
+            await signOut(auth);
+            afficherErreur(emailInput, "Votre candidature est encore en cours d'examen. Vous recevrez un e-mail dès qu'une décision aura été prise.");
+            reinitialiserBouton();
+        } else if (statut === "refuse") {
+            await signOut(auth);
+            afficherErreur(emailInput, "Votre candidature n'a pas été retenue.");
+            reinitialiserBouton();
+        } else {
+            await signOut(auth);
+            afficherErreur(emailInput, "Le statut de votre candidature est invalide. Veuillez nous contacter par e-mail.");
+            reinitialiserBouton();
+        }
+
     } catch (error) {
         console.error("Erreur de connexion :", error);
+        console.error("Code :", error.code);
 
         if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
             afficherErreur(passwordInput, "Email ou mot de passe incorrect.");
@@ -82,12 +132,9 @@ form.addEventListener("submit", async event => {
         } else if (error.code === "auth/too-many-requests") {
             afficherErreur(passwordInput, "Trop de tentatives. Veuillez réessayer plus tard.");
         } else {
-            afficherErreur(passwordInput, "Une erreur est survenue. Veuillez réessayer.");
+            afficherErreur(emailInput, "Impossible de vérifier votre candidature. Veuillez réessayer.");
         }
 
-        if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = "Se connecter";
-        }
+        reinitialiserBouton();
     }
 });
