@@ -1,8 +1,8 @@
-# Varqio - Projet Guide 
+# Varqio - Guide du Projet 
 
 ## Projet
 
-Varqio est une platerfome française (pour l'instant) connectant des fondateurs et investisseurs à travers un réseau sécurisé et soigneusement examiné
+Varqio est une platerfome française (pour l'instant - 2026 - ) connectant des fondateurs et investisseurs à travers un réseau sécurisé et "soigneusement" examiné (réseau sur demande)
 
 ## Identité de la marque
 
@@ -17,7 +17,10 @@ Varqio est une platerfome française (pour l'instant) connectant des fondateurs 
 - Fond : #FAFAFA 
 - Bleu clair : #EDF2FC
 
-!!!!    --couleur-main1: #0F4310;
-    --couleur-maindeep1: #0A2F0C;
-    --encre: #14170F;
-    --mutée: rgba(20, 23, 15, 0.6);   !!!!
+Il y a egalament des variables de couleurs ici:
+
+--couleur-main1: #0F4310;
+--couleur-maindeep1: #0A2F0C;
+--encre: #14170F;
+--mutée: rgba(20, 23, 15, 0.6);   
+(les noms sont à modifier dans le futur pour plus de compréhension)

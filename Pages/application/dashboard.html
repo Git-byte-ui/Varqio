@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFA">
+    <title>Tableau de bord | Varqio</title>
+
+    <link rel="icon" href="../../Assets/Varqio-logo-LightTheme.svg">
+    <link rel="stylesheet" href="../../CSS/Pages/application/dashboard.css">
+    <link rel="stylesheet" href="../../CSS/base/global.css">
+    <link rel="stylesheet" href="../../CSS/Global/colors.css">
+    <link rel="stylesheet" href="../../CSS/base/variables.css">
+    <link rel="stylesheet" href="../../CSS/base/typography.css">
+    <link rel="stylesheet" href="../../CSS/layout/footer.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="barre-navigation">
+        <a href="../../index.html" class="logo-navigation">
+            <img src="../../Assets/Varqio-logo-LightTheme.svg" alt="Varqio">
+        </a>
+
+        <nav class="liens-navigation">
+            <a href="dashboard.html" class="actif">Accueil</a>
+            <a href="explorer.html">Explorer</a>
+            <a href="messagerie.html">Messagerie</a>
+        </nav>
+
+        <div class="actions-navigation">
+            <button class="bouton-notifications" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <a href="profil.html" class="profil-navigation">
+                <span class="avatar-profil">A</span>
+                <span class="nom-profil">Mon profil</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="contenu-principal">
+
+        <section class="bienvenue-tableau">
+            <div>
+                <span class="surtitre-bienvenue">VOTRE ESPACE VARQIO</span>
+                <h1>Bienvenue sur Varqio.</h1>
+                <p>Retrouvez votre réseau et découvrez de nouvelles opportunités.</p>
+            </div>
+
+            <a href="profil.html" class="lien-completer-profil">
+                Compléter mon profil
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </section>
+
+        <section class="vue-ensemble">
+            <div class="titre-section">
+                <div>
+                    <span class="surtitre-section">VOTRE ACTIVITÉ</span>
+                    <h2>Vue d'ensemble</h2>
+                </div>
+            </div>
+
+            <div class="grille-indicateurs">
+                <article class="carte-indicateur">
+                    <span class="libelle-indicateur">Membres du réseau</span>
+                    <strong>-</strong>
+                    <span class="description-indicateur">Découvrez les profils disponibles</span>
+                </article>
+
+                <article class="carte-indicateur">
+                    <span class="libelle-indicateur">Nouvelles opportunités</span>
+                    <strong>-</strong>
+                    <span class="description-indicateur">Des profils à découvrir</span>
+                </article>
+
+                <article class="carte-indicateur">
+                    <span class="libelle-indicateur">Messages non lus</span>
+                    <strong>-</strong>
+                    <span class="description-indicateur">Suivez vos conversations</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="grille-contenu">
+
+            <div class="section-tableau section-suggestions">
+                <div class="titre-section">
+                    <div>
+                        <span class="surtitre-section">VOTRE RÉSEAU</span>
+                        <h2>Profils à découvrir</h2>
+                    </div>
+
+                    <a href="explorer.html" class="lien-section">
+                        Tout explorer
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="etat-vide">
+                    <div class="icone-etat-vide">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3>Votre réseau commence ici.</h3>
+                    <p>Découvrez des fondateurs et investisseurs qui partagent vos ambitions.</p>
+                    <a href="explorer.html" class="lien-texte">Explorer les profils</a>
+                </div>
+            </div>
+
+            <aside class="section-tableau section-activite">
+                <div class="titre-section">
+                    <div>
+                        <span class="surtitre-section">DERNIÈRES ACTUALITÉS</span>
+                        <h2>Activité récente</h2>
+                    </div>
+                </div>
+
+                <div class="etat-vide activite-vide">
+                    <div class="icone-etat-vide">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h3>Rien à signaler pour le moment.</h3>
+                    <p>Vos dernières interactions apparaîtront ici.</p>
+                </div>
+            </aside>
+
+        </section>
+
+        <section class="banniere-tableau">
+            <div>
+                <span class="surtitre-section">LE RÉSEAU VARQIO</span>
+                <h2>Les bonnes rencontres font avancer les projets.</h2>
+                <p>Explorez un réseau de fondateurs et d'investisseurs vérifiés.</p>
+            </div>
+
+            <a href="explorer.html" class="bouton-banniere">
+                Découvrir le réseau
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </section>
+
+    </main>
+
+</body>
+</html>
