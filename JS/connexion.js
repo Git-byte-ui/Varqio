@@ -1,6 +1,7 @@
 
 import { auth, db } from "./firebase.js";
 import {
+    onAuthStateChanged,
     signInWithEmailAndPassword,
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -13,6 +14,20 @@ const form = document.querySelector("#login-form");
 const emailInput = form.querySelector("#login-email");
 const passwordInput = form.querySelector("#login-password");
 const submitButton = form.querySelector('[type="submit"]');
+
+onAuthStateChanged(auth, async user => {
+    if (!user) return;
+
+    try {
+        const profil = await getDoc(doc(db, "users", user.uid));
+
+        if (profil.exists() && profil.data().statut === "actif") {
+            window.location.replace("../application/dashboard.html");
+        }
+    } catch (error) {
+        console.error("Erreur de vérification du profil :", error);
+    }
+});
 
 function supprimerErreur(champ) {
     const groupe = champ.closest(".login-group, .login-grp-pw");
