@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAFAFA">
     <title>Tableau de bord | Varqio</title>
-
     <link rel="icon" href="../../Assets/Varqio-logo-LightTheme.svg">
     <link rel="stylesheet" href="../../CSS/Pages/application/dashboard.css">
     <link rel="stylesheet" href="../../CSS/base/global.css">
@@ -14,6 +13,7 @@
     <link rel="stylesheet" href="../../CSS/base/variables.css">
     <link rel="stylesheet" href="../../CSS/base/typography.css">
     <link rel="stylesheet" href="../../CSS/layout/footer.css">
+    <link rel="stylesheet" href="../../CSS/base/reset.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,22 @@
 </head>
 
 <body>
+
+    <div class="scroll-progress"></div>
+    <div class="bg-lines" aria-hidden="true">
+        <svg class="bg-line bg-line-1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 150 C 200 50, 500 250, 900 120 S 1600 180, 1900 80"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+        <svg class="bg-line bg-line-2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 450 C 250 550, 600 350, 950 480 S 1650 400, 1900 500"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+        <svg class="bg-line bg-line-3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 750 C 300 650, 650 820, 1000 700 S 1650 780, 1900 680"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+    </div>
 
     <header class="barre-navigation">
         <a href="../../index.html" class="logo-navigation">
@@ -35,21 +51,51 @@
         </nav>
 
         <div class="actions-navigation">
-            <button class="bouton-notifications" aria-label="Notifications">
-                <i class="fa-regular fa-bell"></i>
-            </button>
 
-            <a href="profil.html" class="profil-navigation">
-                <span class="avatar-profil">A</span>
-                <span class="nom-profil">Mon profil</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </a>
+            <div class="conteneur-dropdown">
+                <button class="bouton-notifications" aria-label="Notifications" id="bouton-notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="pastille-notif" id="pastille-notif" hidden></span>
+                </button>
+
+                <div class="panneau-dropdown panneau-notifications" id="panneau-notifications">
+                    <div class="entete-dropdown">
+                        <h4>Notifications</h4>
+                    </div>
+                    <div class="etat-vide-dropdown" id="liste-notifications">
+                        <i class="fa-regular fa-bell-slash"></i>
+                        <p>Aucune notification pour le moment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conteneur-dropdown">
+                <button class="profil-navigation" id="bouton-profil">
+                    <span class="avatar-profil" id="avatar-profil">A</span>
+                    <span class="nom-profil" id="nom-profil">Mon profil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="panneau-dropdown panneau-profil" id="panneau-profil">
+                    <a href="profil.html" class="item-dropdown">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="parametres.html" class="item-dropdown">
+                        <i class="fa-solid fa-gear"></i> Paramètres
+                    </a>
+                    <hr class="separateur-dropdown">
+                    <button class="item-dropdown item-deconnexion" id="bouton-deconnexion">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Se déconnecter
+                    </button>
+                </div>
+            </div>
+
         </div>
     </header>
 
-    <main class="contenu-principal">
+    <div class="contenu-principal">
 
-        <section class="bienvenue-tableau">
+        <div class="bienvenue-tableau reveal-left">
             <div>
                 <span class="surtitre-bienvenue">VOTRE ESPACE VARQIO</span>
                 <h1>Bienvenue sur Varqio.</h1>
@@ -60,9 +106,9 @@
                 Compléter mon profil
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
-        </section>
+        </div>
 
-        <section class="vue-ensemble">
+        <div class="vue-ensemble reveal-up">
             <div class="titre-section">
                 <div>
                     <span class="surtitre-section">VOTRE ACTIVITÉ</span>
@@ -71,29 +117,29 @@
             </div>
 
             <div class="grille-indicateurs">
-                <article class="carte-indicateur">
+                <div class="carte-indicateur">
                     <span class="libelle-indicateur">Membres du réseau</span>
                     <strong>-</strong>
                     <span class="description-indicateur">Découvrez les profils disponibles</span>
-                </article>
+                </div>
 
-                <article class="carte-indicateur">
+                <div class="carte-indicateur">
                     <span class="libelle-indicateur">Nouvelles opportunités</span>
                     <strong>-</strong>
                     <span class="description-indicateur">Des profils à découvrir</span>
-                </article>
+                </div>
 
-                <article class="carte-indicateur">
+                <div class="carte-indicateur">
                     <span class="libelle-indicateur">Messages non lus</span>
                     <strong>-</strong>
                     <span class="description-indicateur">Suivez vos conversations</span>
-                </article>
+                </div>
             </div>
-        </section>
+        </div>
 
-        <section class="grille-contenu">
+        <div class="grille-contenu">
 
-            <div class="section-tableau section-suggestions">
+            <div class="section-tableau section-suggestions reveal-right reveal-delay-seq">
                 <div class="titre-section">
                     <div>
                         <span class="surtitre-section">VOTRE RÉSEAU</span>
@@ -116,7 +162,7 @@
                 </div>
             </div>
 
-            <aside class="section-tableau section-activite">
+            <div class="section-tableau section-activite reveal-left reveal-delay-seq">
                 <div class="titre-section">
                     <div>
                         <span class="surtitre-section">DERNIÈRES ACTUALITÉS</span>
@@ -131,11 +177,11 @@
                     <h3>Rien à signaler pour le moment.</h3>
                     <p>Vos dernières interactions apparaîtront ici.</p>
                 </div>
-            </aside>
+            </div>
 
-        </section>
+        </div>
 
-        <section class="banniere-tableau">
+        <div class="banniere-tableau reveal-up">
             <div>
                 <span class="surtitre-section">LE RÉSEAU VARQIO</span>
                 <h2>Les bonnes rencontres font avancer les projets.</h2>
@@ -146,9 +192,15 @@
                 Découvrir le réseau
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
-        </section>
+        </div>
 
-    </main>
+    </div>
+
+    <script src="../../JS/scrollReveal.js"></script>
+    <script src="../../JS/scrollProgress.js"></script>
+    <script type="module" src="../../JS/protectionPage.js"></script>
+    <script type="module" src="../../JS/dashboardUI.js"></script>
 
 </body>
+</html>
 </html>
