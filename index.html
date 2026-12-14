@@ -7,17 +7,15 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="CSS/Components/cards.css">
-        <link rel="stylesheet" href="CSS/Components/buttons.css">
-        <link rel="stylesheet" href="CSS/base/global.css">
-        <link rel="stylesheet" href="CSS/base/typography.css">
-        <link rel="stylesheet" href="CSS/Global/navbar.css">
-        <link rel="stylesheet" href="CSS/Global/colors.css">
-        <link rel="stylesheet" href="CSS/pages/hero-home.css">
-        <link rel="stylesheet" href="CSS/pages/home.css">
-        <link rel="stylesheet" href="CSS/layout/footer.css">
-        <link rel="stylesheet" href="CSS/layout/hero.css">
-        <link rel="stylesheet" href="CSS/base/variables.css">
+        <link rel="stylesheet" href="css/components/cartes.css">
+        <link rel="stylesheet" href="css/components/boutons.css">
+        <link rel="stylesheet" href="css/base/global.css">
+        <link rel="stylesheet" href="css/base/typographie.css">
+        <link rel="stylesheet" href="css/layout/navbar.css">
+        <link rel="stylesheet" href="css/pages/accueil/hero-accueil.css">
+        <link rel="stylesheet" href="css/pages/accueil/accueil.css">
+        <link rel="stylesheet" href="css/layout/footer.css">
+        <link rel="stylesheet" href="css/base/variables.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     </head>
     <body>
@@ -42,23 +40,23 @@
 
     <div>
         <span class="homeButton">
-            <img src="Assets/Varqio-logo-LightTheme.svg" class="logoImage">
+            <img src="assets/Varqio-logo-LightTheme.svg" class="logoImage">
             <span class="logo-text">Varqio</span>
         </span>
     </div>
 
     <div class="nav-links">
-        <a href="Pages/publiques/fondateurs.html" class="nvb-midlink">Fondateurs</a>
-        <a href="Pages/publiques/investisseurs.html" class="nvb-midlink">Investisseurs</a>
-        <a href="Pages/publiques/selection.html" class="nvb-midlink">Séléction</a>
-        <a href="Pages/publiques/contact.html" class="nvb-midlink">Contact</a>
+        <a href="pages/publiques/fondateurs.html" class="nvb-midlink">Fondateurs</a>
+        <a href="pages/publiques/investisseurs.html" class="nvb-midlink">Investisseurs</a>
+        <a href="pages/publiques/selection.html" class="nvb-midlink">Séléction</a>
+        <a href="pages/publiques/contact.html" class="nvb-midlink">Contact</a>
     </div>
 
     <div class="nav-actions">
         <div class="right-navbar">
-            <a class="connexion-btn" id="connexion-link" href="../../Pages/authentification/connexion.html">Connexion</a>
-            <a class="request-button" id="inscription-link" href="../../Pages/authentification/signup.html">Commencer<i class="fa-solid fa-arrow-right"></i></a>
-            <a class="request-button" id="dashboard-link" href="../../Pages/application/dashboard.html" style="display: none;">Dashboard</a>
+            <a class="connexion-btn" id="connexion-link" href="pages/authentification/connexion.html">Connexion</a>
+            <a class="request-button" id="inscription-link" href="pages/authentification/inscription.html">Commencer<i class="fa-solid fa-arrow-right"></i></a>
+            <a class="request-button" id="dashboard-link" href="pages/application/tableau-de-bord.html" style="display: none;">Dashboard</a>
         </div>
 
         <button class="menu-button" aria-label="Open menu">
@@ -78,8 +76,8 @@
                 <p class="hero-p"> Chaque utilisateur de Varqio est vérifié en plusieurs étapes. Chaque application est vérifiée à la main, par un humain</p>
             </div>
             <div class="hero-home-btns">
-                <a class="investisseur-btn" href="Pages/authentification/signup.html?profil=investisseur"> Trouvez un Fondateur Certifié </a>
-                <a class="postul-btn" href="Pages/authentification/signup.html?profil=fondateur"> Postulez en tant que Fondateur</a>
+                <a class="investisseur-btn" href="pages/authentification/inscription.html?profil=investisseur"> Trouvez un Fondateur Certifié </a>
+                <a class="postul-btn" href="pages/authentification/inscription.html?profil=fondateur"> Postulez en tant que Fondateur</a>
             </div>
         </div>
 
@@ -169,7 +167,7 @@
                         <li>Rencontrez des investisseurs pertients</li>
                         <li>Recevez des retours sur votre dossier</li>
                     </ol>
-                    <a class="fond-btn" href="Pages/authentification/signup.html?profil=fondateur">Je suis un fondateur</a>
+                    <a class="fond-btn" href="pages/authentification/inscription.html?profil=fondateur">Je suis un fondateur</a>
                 </div>
                 <div class="has-card reveal-up reveal-delay">
                     <div class="has-header">
@@ -240,7 +238,7 @@
                         <li>Consultez des profils structurés</li>
                         <li>Rencontrez des fondateurs qui vous intéressent</li>
                     </ol>
-                    <a class="fond-btn" href="Pages/authentification/signup.html?profil=investisseur">Je suis un investisseur</a>
+                    <a class="fond-btn" href="pages/authentification/inscription.html?profil=investisseur">Je suis un investisseur</a>
                 </div>
             </div>
         </section>
@@ -276,8 +274,8 @@
                     <h2>La bonne connexion peut tout changer.</h2>
                     <p>Rejoignez la plateforme axée sur l'efficacité.</p>
                     <section class="rc-btn-sec">                                               <!-- rc = rejoindre - card  -->
-                        <a class="investisseur-btn" href="Pages/authentification/signup.html?profil=investisseur">Je suis un investisseur </a>
-                        <a class="postul-btn" href="Pages/authentification/signup.html?profil=fondateur">Je suis un fondateur</a>
+                        <a class="investisseur-btn" href="pages/authentification/inscription.html?profil=investisseur">Je suis un investisseur </a>
+                        <a class="postul-btn" href="pages/authentification/inscription.html?profil=fondateur">Je suis un fondateur</a>
                     </section>
                 </div>
             </div>
@@ -286,7 +284,7 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <div class="footer-logo">
-                        <img src="Assets/Varqio-logo-LightTheme.svg" class="logoImage">
+                        <img src="assets/Varqio-logo-LightTheme.svg" class="logoImage">
                         <span class="footer-logo-text">Varqio</span>
                     </div>
                     <p class="footer-tagline">
@@ -317,11 +315,11 @@
                 </div>
             </div>
         </footer>
-        <script src="JS/points.js"></script>
-        <script src="JS/process.js"></script>
-        <script src="JS/menuButton.js"></script>
-        <script src="JS/scrollReveal.js"></script>
-        <script src="JS/scrollProgress.js"></script>
-        <script type="module" src="../../JS/navigationConnectee.js"></script>
+        <script src="js/pages/points.js"></script>
+        <script src="js/pages/processus.js"></script>
+        <script src="js/ui/boutonMenu.js"></script>
+        <script src="js/ui/apparitionDefilement.js"></script>
+        <script src="js/ui/progressionDefilement.js"></script>
+        <script type="module" src="js/core/navigationConnectee.js"></script>
     </body>
 </html>

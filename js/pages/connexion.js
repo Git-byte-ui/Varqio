@@ -1,5 +1,5 @@
 
-import { auth, db } from "./firebase.js";
+import { auth, db } from "../core/firebase.js";
 import {
     onAuthStateChanged,
     signInWithEmailAndPassword,
@@ -22,7 +22,7 @@ onAuthStateChanged(auth, async user => {
         const profil = await getDoc(doc(db, "users", user.uid));
 
         if (profil.exists() && profil.data().statut === "actif") {
-            window.location.replace("../application/dashboard.html");
+            window.location.replace("../application/tableau-de-bord.html");
         }
     } catch (error) {
         console.error("Erreur de vérification du profil :", error);
@@ -121,7 +121,7 @@ form.addEventListener("submit", async event => {
         const statut = candidature.data().statut;
 
         if (statut === "accepte") {
-            window.location.href = "../application/dashboard.html";
+            window.location.href = "../application/tableau-de-bord.html";
         } else if (statut === "en_attente") {
             await signOut(auth);
             afficherErreur(emailInput, "Votre candidature est encore en cours d'examen. Vous recevrez un e-mail dès qu'une décision aura été prise.");

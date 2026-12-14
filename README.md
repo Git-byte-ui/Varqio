@@ -53,34 +53,39 @@ Puis ouvrir `http://localhost:<port>/index.html`.
 
 ### Firebase
 
-La configuration se trouve dans [JS/firebase.js](JS/firebase.js) (projet `varqio-834e8`). La clé `apiKey` d'une app web Firebase n'est pas un secret, mais la sécurité repose entièrement sur les **règles Firestore** et les **domaines autorisés** dans la console Firebase (Authentication → Settings → Authorized domains). Pensez à y ajouter `localhost` et votre domaine de production.
+La configuration se trouve dans [js/core/firebase.js](js/core/firebase.js) (projet `varqio-834e8`). La clé `apiKey` d'une app web Firebase n'est pas un secret, mais la sécurité repose entièrement sur les **règles Firestore** et les **domaines autorisés** dans la console Firebase (Authentication → Settings → Authorized domains). Pensez à y ajouter `localhost` et votre domaine de production.
 
 ## Structure du projet
 
 ```
 Varqio/
 ├── index.html                  # Page d'accueil
-├── Assets/                     # Logos (thème clair / sombre), icônes SVG
-├── CSS/
-│   ├── base/                   # reset, variables, typographie, styles globaux
-│   ├── Global/                 # couleurs, barre de navigation
-│   ├── layout/                 # footer
-│   ├── Components/             # boutons, cartes, formulaires
-│   └── pages/                  # un fichier par page (+ hero-*.css)
-│       └── application/        # styles du tableau de bord
-├── JS/                         # un script par fonctionnalité (voir ci-dessous)
-├── Pages/
+├── assets/                     # Logos (thème clair / sombre), icônes SVG
+├── css/
+│   ├── base/                   # reset, variables (couleurs), typographie, styles globaux
+│   ├── components/             # boutons, cartes, formulaires
+│   ├── layout/                 # navbar, footer
+│   └── pages/                  # un dossier par section, comme pages/
+│       ├── accueil/            # accueil, hero-accueil
+│       ├── publiques/          # fondateurs, investisseurs, selection, contact (+ hero-*.css)
+│       ├── authentification/   # connexion, inscription, styles communs
+│       ├── candidatures/       # confirmation d'envoi
+│       └── application/        # tableau de bord
+├── js/
+│   ├── core/                   # Firebase, garde d'accès, navigation connectée
+│   ├── ui/                     # composants d'interface réutilisables
+│   └── pages/                  # logique propre à une page
+├── pages/
 │   ├── publiques/              # fondateurs, investisseurs, selection, contact
-│   ├── authentification/       # connexion, signup
+│   ├── authentification/       # connexion, inscription
 │   ├── candidatures/           # confirmation d'envoi de candidature
-│   └── application/            # dashboard (accès protégé)
+│   └── application/            # tableau-de-bord (accès protégé)
 └── VARQIO_GUIDE.md             # Guide de marque et notes du projet
 ```
-
 ## Parcours utilisateur et données
 
 ```
-Inscription (signup.html)
+Inscription (inscription.html)
    │  createUserWithEmailAndPassword
    │  → écrit applications/{uid}  { statut: "en_attente", typeProfil, ... }
    ▼
@@ -96,7 +101,7 @@ Connexion (connexion.html)
    │    refuse     → message de refus  + déconnexion
    │    accepte    → redirection vers le dashboard
    ▼
-dashboard.html
+tableau-de-bord.html
       protectionPage.js vérifie users/{uid}.statut === "actif",
       sinon déconnexion et retour à la connexion
 ```
@@ -116,20 +121,21 @@ Le paramètre d'URL `?profil=fondateur` ou `?profil=investisseur` présélection
 
 | Fichier | Rôle |
 | ------- | ---- |
-| [firebase.js](JS/firebase.js) | Initialise Firebase, exporte `auth` et `db` |
-| [signup.js](JS/signup.js) | Formulaire d'inscription (fondateur / investisseur), création du compte et de la candidature |
-| [connexion.js](JS/connexion.js) | Connexion et routage selon le statut de la candidature |
-| [protectionPage.js](JS/protectionPage.js) | Garde d'accès du dashboard |
-| [navigationConnectee.js](JS/navigationConnectee.js) | Remplace « Connexion / Commencer » par un lien vers le dashboard si l'utilisateur est actif |
-| [dashboardUI.js](JS/dashboardUI.js) | Menus déroulants (notifications, profil) et déconnexion |
-| [formValidation.js](JS/formValidation.js) | Validation et messages d'erreur des formulaires `.signup-form` |
-| [contactForm.js](JS/contactForm.js) | Validation du formulaire de contact |
-| [customSelect.js](JS/customSelect.js) | Listes déroulantes personnalisées (`.custom-select`) |
-| [menuButton.js](JS/menuButton.js) | Menu mobile de la navbar |
-| [scrollProgress.js](JS/scrollProgress.js) | Barre de progression du défilement |
-| [scrollReveal.js](JS/scrollReveal.js) | Animations d'apparition (`.reveal`, `.reveal-left`, `.reveal-up`, `.reveal-right`) |
-| [process.js](JS/process.js) | Animation de la section « processus » |
-| [points.js](JS/points.js) | Points aléatoires de l'illustration « réseau » |
+| [firebase.js](js/core/firebase.js) | Initialise Firebase, exporte `auth` et `db` |
+| [inscription.js](js/pages/inscription.js) | Formulaire d'inscription (fondateur / investisseur), création du compte et de la candidature |
+| [connexion.js](js/pages/connexion.js) | Connexion et routage selon le statut de la candidature |
+| [protectionPage.js](js/core/protectionPage.js) | Garde d'accès du dashboard |
+| [navigationConnectee.js](js/core/navigationConnectee.js) | Remplace « Connexion / Commencer » par un lien vers le dashboard si l'utilisateur est actif |
+| [tableauDeBord.js](js/pages/tableauDeBord.js) | Menus déroulants (notifications, profil) et déconnexion |
+| [validationFormulaire.js](js/ui/validationFormulaire.js) | Validation et messages d'erreur des formulaires `.signup-form` |
+| [formulaireContact.js](js/pages/formulaireContact.js) | Validation du formulaire de contact |
+| [selectPersonnalise.js](js/ui/selectPersonnalise.js) | Listes déroulantes personnalisées (`.custom-select`) |
+| [boutonMenu.js](js/ui/boutonMenu.js) | Menu mobile de la navbar |
+| [afficherMotDePasse.js](js/ui/afficherMotDePasse.js) | Afficher / masquer le mot de passe (connexion) |
+| [progressionDefilement.js](js/ui/progressionDefilement.js) | Barre de progression du défilement |
+| [apparitionDefilement.js](js/ui/apparitionDefilement.js) | Animations d'apparition (`.reveal`, `.reveal-left`, `.reveal-up`, `.reveal-right`) |
+| [processus.js](js/pages/processus.js) | Animation de la section « processus » |
+| [points.js](js/pages/points.js) | Points aléatoires de l'illustration « réseau » |
 
 Les scripts qui utilisent Firebase doivent être chargés avec `<script type="module">`.
 
@@ -149,19 +155,18 @@ Les scripts qui utilisent Firebase doivent être chargés avec `<script type="mo
 - **Titres** : Bricolage Grotesque
 - **Alternative** : Manrope
 
-Les variables CSS sont définies dans [CSS/base/variables.css](CSS/base/variables.css) et [CSS/Global/colors.css](CSS/Global/colors.css). Plus de détails dans [VARQIO_GUIDE.md](VARQIO_GUIDE.md).
+Les variables CSS sont définies dans [css/base/variables.css](css/base/variables.css). Plus de détails dans [VARQIO_GUIDE.md](VARQIO_GUIDE.md).
 
 ## Conventions
 
 - Contenu, identifiants et noms de variables en **français** (`statut`, `champs`, `afficherErreur`…).
-- Un fichier CSS par page dans `CSS/pages/`, les éléments réutilisables dans `CSS/Components/`.
-- Un fichier JS par fonctionnalité, sans dépendance entre eux hormis `firebase.js`.
-- Chemins relatifs : les pages dans `Pages/<dossier>/` remontent de deux niveaux (`../../CSS/...`).
+- Noms de dossiers et de fichiers en **minuscules** pour le HTML et le CSS (les serveurs d'hébergement distinguent `CSS/` et `css/`), en camelCase pour le JS.
+- Dossiers techniques en anglais (`css`, `js`, `assets`, `components`, `layout`, `ui`, `core`), noms liés au site en français (pages, composants, scripts).
+- Un fichier CSS par page dans `css/pages/<section>/`, les éléments réutilisables dans `css/components/`, navbar et footer dans `css/layout/`.
+- Un fichier JS par fonctionnalité, sans dépendance entre eux hormis `js/core/firebase.js`.
+- Chemins relatifs : les pages dans `pages/<dossier>/` remontent de deux niveaux (`../../css/...`) ; `index.html` utilise des chemins directs (`css/...`).
 
 ## Points connus à corriger
 
-- [dashboardUI.js](JS/dashboardUI.js) importe `firebase-auth` en **10.14.1** alors que le reste du projet utilise **13.4.0** — à aligner pour éviter deux instances du SDK.
-- [index.html](index.html) référence `CSS/layout/hero.css`, qui n'existe pas.
-- [index.html](index.html) : les liens « Connexion » et « Commencer » utilisent `../../Pages/...`, chemin prévu pour les sous-pages. Cela fonctionne quand le site est servi à la racine d'un domaine, mais casse s'il est hébergé dans un sous-dossier (ex. GitHub Pages `/Varqio/`).
-- [CSS/main.css](CSS/main.css) est vide et n'est pas utilisé.
-- [protectionPage.js](JS/protectionPage.js) contient des `console.log` de débogage.
+- [protectionPage.js](js/core/protectionPage.js) contient des `console.log` de débogage.
+- Le tableau de bord pointe vers `explorer.html`, `messagerie.html`, `profil.html` et `parametres.html`, qui n'existent pas encore.
