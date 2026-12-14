@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Pilule Claire">
+<defs>
+<linearGradient id="fond" gradientTransform="rotate(59.8 .5 .5)"><stop offset="0" stop-color="#5A2238"/><stop offset="1" stop-color="#9E4D6E"/></linearGradient>
+<radialGradient id="lumiere" cx="0.28" cy="0.41" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="ombre" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#fond)"/>
+<rect width="1200" height="750" fill="url(#lumiere)"/>
+<circle cx="735.7" cy="146.6" r="94.8" fill="#fff" opacity="0.08"/><circle cx="11.8" cy="690.2" r="61.3" fill="#fff" opacity="0.08"/><circle cx="526.4" cy="554.3" r="139.2" fill="#fff" opacity="0.07"/><circle cx="77.4" cy="234.9" r="142.7" fill="#fff" opacity="0.07"/><circle cx="136.2" cy="166.0" r="101.3" fill="#fff" opacity="0.04"/><circle cx="488.9" cy="227.9" r="135.3" fill="#fff" opacity="0.04"/><circle cx="192.9" cy="640.1" r="133.8" fill="#fff" opacity="0.06"/><g opacity=".35" fill="#F7DCE6"><rect x="872.6" y="87.6" width="44" height="140" rx="12"/><rect x="824.6" y="135.6" width="140" height="44" rx="12"/></g><path d="M0 451.5 L157.7 451.5 L175.7 278.1 L197.7 537.7 L215.7 451.5 L323.2 451.5 L414.7 451.5 L532.1 451.5 L550.1 307.8 L572.1 562.0 L590.1 451.5 L709.8 451.5 L727.8 243.0 L749.8 539.2 L767.8 451.5 L882.9 451.5 L900.9 312.5 L922.9 569.7 L940.9 451.5 L1034.7 451.5 L1132.0 451.5 L1150.0 307.5 L1172.0 522.8 L1190.0 451.5 L1294.7 451.5" fill="none" stroke="#F7DCE6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<rect width="1200" height="750" fill="url(#ombre)"/>
+</svg>

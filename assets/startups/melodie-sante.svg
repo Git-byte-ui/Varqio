@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Mélodie Santé">
+<defs>
+<linearGradient id="fond" gradientTransform="rotate(23.5 .5 .5)"><stop offset="0" stop-color="#5A2238"/><stop offset="1" stop-color="#9E4D6E"/></linearGradient>
+<radialGradient id="lumiere" cx="0.50" cy="0.17" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="ombre" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#fond)"/>
+<rect width="1200" height="750" fill="url(#lumiere)"/>
+<circle cx="741.3" cy="388.9" r="96.2" fill="#fff" opacity="0.07"/><circle cx="1037.0" cy="545.5" r="73.8" fill="#fff" opacity="0.06"/><circle cx="5.1" cy="420.0" r="101.5" fill="#fff" opacity="0.07"/><circle cx="1197.4" cy="272.3" r="152.9" fill="#fff" opacity="0.05"/><circle cx="1021.3" cy="557.2" r="159.5" fill="#fff" opacity="0.08"/><circle cx="1177.8" cy="662.2" r="97.7" fill="#fff" opacity="0.06"/><circle cx="875.8" cy="20.5" r="135.8" fill="#fff" opacity="0.08"/><g opacity=".35" fill="#F7DCE6"><rect x="834.6" y="90.2" width="44" height="140" rx="12"/><rect x="786.6" y="138.2" width="140" height="44" rx="12"/></g><path d="M0 384.4 L136.1 384.4 L252.3 384.4 L270.3 230.6 L292.3 493.5 L310.3 384.4 L435.2 384.4 L453.2 197.1 L475.2 477.1 L493.2 384.4 L601.9 384.4 L702.7 384.4 L720.7 226.7 L742.7 457.1 L760.7 384.4 L887.9 384.4 L905.9 180.2 L927.9 477.7 L945.9 384.4 L1089.3 384.4 L1107.3 204.7 L1129.3 463.3 L1147.3 384.4 L1306.7 384.4 L1324.7 168.9 L1346.7 498.5 L1364.7 384.4" fill="none" stroke="#F7DCE6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<rect width="1200" height="750" fill="url(#ombre)"/>
+</svg>

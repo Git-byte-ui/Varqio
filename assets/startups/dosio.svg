@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Dosio">
+<defs>
+<linearGradient id="fond" gradientTransform="rotate(35.6 .5 .5)"><stop offset="0" stop-color="#5A2238"/><stop offset="1" stop-color="#9E4D6E"/></linearGradient>
+<radialGradient id="lumiere" cx="0.24" cy="0.21" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="ombre" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#fond)"/>
+<rect width="1200" height="750" fill="url(#lumiere)"/>
+<circle cx="643.9" cy="433.6" r="81.4" fill="#fff" opacity="0.07"/><circle cx="369.3" cy="494.7" r="103.4" fill="#fff" opacity="0.06"/><circle cx="580.1" cy="267.3" r="111.9" fill="#fff" opacity="0.05"/><circle cx="1130.2" cy="108.8" r="40.9" fill="#fff" opacity="0.09"/><circle cx="138.7" cy="369.4" r="115.4" fill="#fff" opacity="0.06"/><circle cx="1199.3" cy="540.3" r="124.5" fill="#fff" opacity="0.05"/><circle cx="110.6" cy="303.8" r="84.1" fill="#fff" opacity="0.10"/><g opacity=".35" fill="#F7DCE6"><rect x="847.0" y="90.6" width="44" height="140" rx="12"/><rect x="799.0" y="138.6" width="140" height="44" rx="12"/></g><path d="M0 395.5 L128.6 395.5 L259.8 395.5 L277.8 212.7 L299.8 503.7 L317.8 395.5 L439.8 395.5 L457.8 176.0 L479.8 509.7 L497.8 395.5 L657.7 395.5 L675.7 192.5 L697.7 513.2 L715.7 395.5 L847.5 395.5 L951.3 395.5 L969.3 191.3 L991.3 504.1 L1009.3 395.5 L1136.7 395.5 L1154.7 209.1 L1176.7 470.6 L1194.7 395.5 L1288.6 395.5" fill="none" stroke="#F7DCE6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<rect width="1200" height="750" fill="url(#ombre)"/>
+</svg>
