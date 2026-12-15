@@ -80,6 +80,7 @@ Varqio/
 │   ├── authentification/       # connexion, inscription
 │   ├── candidatures/           # confirmation d'envoi de candidature
 │   └── application/            # tableau-de-bord (accès protégé)
+├── firestore.rules             # Règles de sécurité Firestore (à publier dans la console Firebase)
 └── VARQIO_GUIDE.md             # Guide de marque et notes du projet
 ```
 ## Parcours utilisateur et données
@@ -124,8 +125,10 @@ Le paramètre d'URL `?profil=fondateur` ou `?profil=investisseur` présélection
 | [firebase.js](js/core/firebase.js) | Initialise Firebase, exporte `auth` et `db` |
 | [inscription.js](js/pages/inscription.js) | Formulaire d'inscription (fondateur / investisseur), création du compte et de la candidature |
 | [connexion.js](js/pages/connexion.js) | Connexion et routage selon le statut de la candidature |
-| [protectionPage.js](js/core/protectionPage.js) | Garde d'accès du dashboard |
+| [protectionPage.js](js/core/protectionPage.js) | Garde d'accès du dashboard (affichage et redirection ; la sécurité des données vient de [firestore.rules](firestore.rules)) |
 | [navigationConnectee.js](js/core/navigationConnectee.js) | Remplace « Connexion / Commencer » par un lien vers le dashboard si l'utilisateur est actif |
+| [etatNavigation.js](js/core/etatNavigation.js) | Chargé dans le `<head>` : affiche tout de suite le bon bouton de navbar d'après la dernière visite |
+| [memoireConnexion.js](js/core/memoireConnexion.js) | Retient si le visiteur est un membre actif (affichage uniquement) |
 | [tableauDeBord.js](js/pages/tableauDeBord.js) | Menus déroulants (notifications, profil) et déconnexion |
 | [validationFormulaire.js](js/ui/validationFormulaire.js) | Validation et messages d'erreur des formulaires `.signup-form` |
 | [formulaireContact.js](js/pages/formulaireContact.js) | Validation du formulaire de contact |
@@ -168,5 +171,4 @@ Les variables CSS sont définies dans [css/base/variables.css](css/base/variable
 
 ## Points connus à corriger
 
-- [protectionPage.js](js/core/protectionPage.js) contient des `console.log` de débogage.
 - Le tableau de bord pointe vers `explorer.html`, `messagerie.html`, `profil.html` et `parametres.html`, qui n'existent pas encore.

@@ -264,3 +264,10 @@
     cursor: default;
     pointer-events: none;
 }
+
+/* Visiteur : Connexion + Commencer. Membre actif : Dashboard. */
+html:not(.membre-connecte) #dashboard-link,
+.membre-connecte #connexion-link,
+.membre-connecte #inscription-link {
+    display: none;
+}

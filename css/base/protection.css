@@ -1,0 +1,5 @@
+/* Pages privées : masquées tant que protectionPage.js n'a pas validé l'accès.
+   À charger uniquement sur les pages qui utilisent protectionPage.js. */
+html:not(.page-autorisee) body {
+    visibility: hidden;
+}
