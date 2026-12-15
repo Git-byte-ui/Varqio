@@ -2,7 +2,7 @@
 //
 // Ce fichier s'exécute dans le navigateur : il gère l'affichage et les
 // redirections, mais un visiteur peut toujours le contourner. Ce sont les
-// règles Firestore (firestore.rules) qui protègent réellement les données.
+// règles Firestore (console Firebase) qui protègent réellement les données.
 // Ne mettez donc jamais de données privées directement dans le HTML ou le JS.
 //
 // La page doit aussi charger css/base/protection.css, qui la garde masquée
