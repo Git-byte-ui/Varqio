@@ -11,6 +11,7 @@ Varqio
 - [Démarrage rapide](#démarrage-rapide)
 - [Structure du projet](#structure-du-projet)
 - [Parcours utilisateur et données](#parcours-utilisateur-et-données)
+- [Fonction serveur activerMembre](#fonction-serveur-activermembre)
 - [Scripts JavaScript](#scripts-javascript)
 - [Identité visuelle](#identité-visuelle)
 - [Conventions](#conventions)
@@ -30,6 +31,7 @@ Varqio est un site statique (HTML / CSS / JavaScript, sans build) adossé à **F
 | ---------------- | ---------------------------------------------------------- |
 | Front-end        | HTML, CSS, JavaScript natif (modules ES)                   |
 | Auth & données   | Firebase Authentication + Cloud Firestore (SDK v13 via CDN) |
+| Fonction serveur | Cloud Run (Node.js 24), déclenchée par Firestore via Eventarc |
 | Icônes           | Font Awesome 6.7.2 (CDN)                                   |
 | Polices          | Google Fonts : Inter, Bricolage Grotesque, Manrope        |
 | Build            | Aucun — les fichiers sont servis tels quels               |
@@ -119,6 +121,41 @@ Le paramètre d'URL `?profil=fondateur` ou `?profil=investisseur` présélection
 | `users`        | `{uid}`  | Champs de la candidature, `statut` (`"actif"` pour accéder au dashboard), `dateActivation` |
 
 > L'accès au dashboard exige un profil `users/{uid}` avec `statut: "actif"`. Pour accepter un membre, passer le `statut` de sa candidature à `accepte` : la fonction [activerMembre](cloud-functions/activerMembre/index.js), déployée sur Google Cloud, fait le reste.
+
+## Fonction serveur activerMembre
+
+Quand le `statut` d'une candidature passe à `accepte` (ou `actif`), la fonction [activerMembre](cloud-functions/activerMembre/index.js) déplace le document de `applications/{uid}` vers `users/{uid}`, avec `statut: "actif"` et une `dateActivation`.
+
+### Gérer les membres (console Firebase)
+
+| Action | À faire |
+| ------ | ------- |
+| Accepter une candidature | `applications/{uid}` : `statut` → `accepte` (sans accent ni guillemets) |
+| Refuser une candidature | `applications/{uid}` : `statut` → `refuse` (le document ne bouge pas) |
+| Suspendre un membre | `users/{uid}` : `statut` → toute autre valeur que `actif`, par exemple `suspendu` |
+
+La fonction ne réagit qu'aux **modifications** : si une candidature est restée en `accepte` sans être déplacée, la remettre à `en_attente`, puis à `accepte`.
+
+### Configuration sur Google Cloud
+
+| Réglage | Valeur |
+| ------- | ------ |
+| Projet | `varqio-834e8` |
+| Service Cloud Run | `activermembre` |
+| Région | `europe-west9` (Paris), comme la base Firestore |
+| Point d'entrée | `activerMembre` |
+| Authentification | Exigée |
+| Déclencheur Eventarc | `activermembre-statut` : `google.cloud.firestore.document.v1.updated` sur `applications/{uid}` |
+
+### Modifier la fonction
+
+Un push sur GitHub **ne met pas** la fonction à jour. Après une modification dans `cloud-functions/activerMembre/`, recopier `index.js` et `package.json` dans Cloud Run → `activermembre` → **Source**, puis cliquer sur **Enregistrer et redéployer**.
+
+En cas de problème, afficher les journaux depuis Cloud Shell :
+
+```bash
+gcloud run services logs read activermembre --region=europe-west9 --project=varqio-834e8 --limit=30
+```
 
 ## Scripts JavaScript
 
