@@ -102,13 +102,30 @@ form.addEventListener("submit", async event => {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
 
+        let profil;
         let candidature;
 
         try {
+            // Un membre accepté n'a plus de candidature : son document
+            // a été déplacé dans « users » (voir cloud-functions/activerMembre).
+            profil = await getDoc(doc(db, "users", user.uid));
+
+            if (profil.exists() && profil.data().statut === "actif") {
+                window.location.href = "../application/tableau-de-bord.html";
+                return;
+            }
+
             candidature = await getDoc(doc(db, "applications", user.uid));
         } catch (error) {
             await signOut(auth);
             throw error;
+        }
+
+        if (profil.exists()) {
+            await signOut(auth);
+            afficherErreur(emailInput, "Votre compte n'est pas actif. Veuillez nous contacter par e-mail.");
+            reinitialiserBouton();
+            return;
         }
 
         if (!candidature.exists()) {
@@ -120,8 +137,10 @@ form.addEventListener("submit", async event => {
 
         const statut = candidature.data().statut;
 
-        if (statut === "accepte") {
-            window.location.href = "../application/tableau-de-bord.html";
+        if (statut === "accepte" || statut === "actif") {
+            await signOut(auth);
+            afficherErreur(emailInput, "Votre compte est en cours d'activation. Veuillez réessayer dans une minute.");
+            reinitialiserBouton();
         } else if (statut === "en_attente") {
             await signOut(auth);
             afficherErreur(emailInput, "Votre candidature est encore en cours d'examen. Vous recevrez un e-mail dès qu'une décision aura été prise.");

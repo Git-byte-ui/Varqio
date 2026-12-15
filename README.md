@@ -61,6 +61,7 @@ La configuration se trouve dans [js/core/firebase.js](js/core/firebase.js) (proj
 Varqio/
 ├── index.html                  # Page d'accueil
 ├── assets/                     # Logos (thème clair / sombre), icônes SVG
+├── cloud-functions/            # Code des fonctions serveur (copie de ce qui est déployé sur Google Cloud)
 ├── css/
 │   ├── base/                   # reset, variables (couleurs), typographie, styles globaux
 │   ├── components/             # boutons, cartes, formulaires
@@ -93,13 +94,15 @@ candidature-envoyee.html
    │
    │  ── revue manuelle par l'équipe Varqio ──
    │     applications/{uid}.statut = "accepte" | "refuse"
-   │     users/{uid}.statut        = "actif"   (création du profil)
+   │     si "accepte" : la fonction activerMembre déplace le document
+   │     vers users/{uid} avec statut = "actif"
    ▼
 Connexion (connexion.html)
-   │  vérifie applications/{uid}.statut
+   │  users/{uid}.statut === "actif" → redirection vers le dashboard
+   │  sinon, vérifie applications/{uid}.statut
    │    en_attente → message d'attente + déconnexion
    │    refuse     → message de refus  + déconnexion
-   │    accepte    → redirection vers le dashboard
+   │    accepte    → activation en cours + déconnexion
    ▼
 tableau-de-bord.html
       protectionPage.js vérifie users/{uid}.statut === "actif",
@@ -113,9 +116,9 @@ Le paramètre d'URL `?profil=fondateur` ou `?profil=investisseur` présélection
 | Collection     | Document | Champs principaux |
 | -------------- | -------- | ----------------- |
 | `applications` | `{uid}`  | `typeProfil`, `nomComplet`, `ville`, `adresseEmail`, `lienLinkedIn`, `statut`, `dateCandidature` — plus `nomStartup`, `stadeStartup`, `secteurStartup`, `presentationProjet`, `siteWeb` (fondateur) ou `typeInvestisseur`, `secteursPreferes`, `stadesPreferes`, `ticketHabituel` (investisseur) |
-| `users`        | `{uid}`  | `statut` (`"actif"` pour accéder au dashboard) |
+| `users`        | `{uid}`  | Champs de la candidature, `statut` (`"actif"` pour accéder au dashboard), `dateActivation` |
 
-> ⚠️ L'accès au dashboard exige **les deux** conditions : candidature `accepte` **et** profil `users/{uid}` avec `statut: "actif"`. Accepter une candidature sans créer le profil renverra l'utilisateur à la page de connexion.
+> L'accès au dashboard exige un profil `users/{uid}` avec `statut: "actif"`. Pour accepter un membre, passer le `statut` de sa candidature à `accepte` : la fonction [activerMembre](cloud-functions/activerMembre/index.js), déployée sur Google Cloud, fait le reste.
 
 ## Scripts JavaScript
 

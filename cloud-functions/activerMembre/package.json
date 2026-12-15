@@ -1,0 +1,10 @@
+{
+  "name": "activer-membre",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "@google-cloud/firestore": "^7.0.0",
+    "@google-cloud/functions-framework": "^3.0.0"
+  }
+}
