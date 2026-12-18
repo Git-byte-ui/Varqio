@@ -286,8 +286,8 @@ function rafraichir() {
 
     const actifs = nombreFiltresActifs();
     el.resumeFiltres.innerHTML = actifs
-        ? `${n} startup${n > 1 ? "s" : ""} · ${actifs} filtre${actifs > 1 ? "s" : ""} actif${actifs > 1 ? "s" : ""} · <button type="button" class="lien-filtres" data-aller="grille">modifier</button>`
-        : `${n} startups à découvrir · <button type="button" class="lien-filtres" data-aller="grille"><i class="fa-solid fa-sliders"></i> Recherche et filtres</button>`;
+        ? `${n} startup${n > 1 ? "s" : ""}, ${actifs} filtre${actifs > 1 ? "s" : ""} actif${actifs > 1 ? "s" : ""}. <button type="button" class="lien-filtres" data-aller="grille">Modifier</button>`
+        : `${n} startups à découvrir. <button type="button" class="lien-filtres" data-aller="grille"><i class="fa-solid fa-sliders"></i> Recherche et filtres</button>`;
 
     el.grille.innerHTML = "";
     Object.assign(etat.grille, { affichees: 0, enCours: false });
@@ -334,7 +334,7 @@ function carteHTML(s) {
                     ${logoHTML(s)}
                     <div>
                         <h3>${echapper(s.nomStartup)}</h3>
-                        <p class="fondateur-startup">par ${echapper(s.nomComplet)} · ${echapper(s.ville)}</p>
+                        <p class="fondateur-startup">par ${echapper(s.nomComplet)}, ${echapper(s.ville)}</p>
                     </div>
                 </div>
                 <p class="presentation-startup">${echapper(s.accroche)}</p>
@@ -357,7 +357,7 @@ function publicationHTML(s) {
                 ${logoHTML(s)}
                 <div class="identite-publication">
                     <strong>${echapper(s.nomStartup)}</strong>
-                    <span>${echapper(s.nomComplet)} · ${echapper(s.ville)}</span>
+                    <span>${echapper(s.nomComplet)}, ${echapper(s.ville)}</span>
                 </div>
                 ${correspond(s) ? `<span class="badge-criteres"><i class="fa-solid fa-check"></i> Vos critères</span>` : ""}
             </header>
@@ -389,7 +389,7 @@ function publicationHTML(s) {
                 <p class="presentation-fil">${echapper(s.presentationProjet)}</p>
                 ${chiffresHTML(s)}
                 <div class="etiquettes">${etiquettesHTML(s)}</div>
-                <span class="date-ajout">${depuis(s.dateAjout)} · fondée en ${s.anneeCreation}</span>
+                <span class="date-ajout">${depuis(s.dateAjout)}, fondée en ${s.anneeCreation}</span>
             </div>
         </article>`;
 }
@@ -533,7 +533,7 @@ function ouvrirFiche(id) {
             ${logoHTML(s, "grand")}
             <div>
                 <h2>${echapper(s.nomStartup)}</h2>
-                <p>par ${echapper(s.nomComplet)} · ${echapper(s.ville)} · fondée en ${s.anneeCreation}</p>
+                <p>par ${echapper(s.nomComplet)} à ${echapper(s.ville)}, fondée en ${s.anneeCreation}</p>
             </div>
         </div>
 
@@ -557,7 +557,7 @@ function ouvrirFiche(id) {
 
         <button type="button" class="bouton-interet ${interesse ? "actif" : ""}" data-action="interet">
             ${interesse
-                ? `<i class="fa-solid fa-heart"></i> Intérêt envoyé · Annuler`
+                ? `<i class="fa-solid fa-heart"></i> Intérêt envoyé (annuler)`
                 : `<i class="fa-regular fa-heart"></i> Je suis intéressé`}
         </button>
     `;

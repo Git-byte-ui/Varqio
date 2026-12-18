@@ -311,18 +311,20 @@
     align-items: center;
     justify-content: space-between;
     gap: 35px;
-    background: var(--coul-princ);
+    background: #D2E5CD;
+    border: 1px solid rgba(15, 67, 16, 0.12);
     border-radius: 12px;
-    color: #FFFFFF;
+    color: var(--encre);
 }
 
 .banniere-tableau .surtitre-section {
-    color: var(--coul-tertiaire);
+    color: var(--coul-princ);
 }
 
 .banniere-tableau h2 {
     max-width: 480px;
     margin-bottom: 12px;
+    color: var(--encre);
     font-family: "Manrope", sans-serif;
     font-size: 25px;
     font-weight: 700;
@@ -331,7 +333,7 @@
 }
 
 .banniere-tableau p {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(20, 23, 15, 0.7);
     font-size: 12px;
 }
 
@@ -343,9 +345,9 @@
     justify-content: center;
     gap: 12px;
     flex-shrink: 0;
-    background: #FFFFFF;
+    background: var(--coul-princ);
     border-radius: 6px;
-    color: var(--coul-princ);
+    color: #FFFFFF;
     font-size: 12px;
     font-weight: 600;
     font-family: "Inter", sans-serif;
@@ -353,7 +355,7 @@
 }
 
 .bouton-banniere:hover {
-    background: var(--coul-tertiaire);
+    background: var(--couleur-maindeep1);
     transform: translateY(-2px);
 }
 

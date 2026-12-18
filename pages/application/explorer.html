@@ -7,6 +7,7 @@
     <title>Explorer | Varqio</title>
     <link rel="icon" href="../../assets/Varqio-logo-LightTheme.svg">
     <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/protection.css">
     <link rel="stylesheet" href="../../css/base/global.css">
     <link rel="stylesheet" href="../../css/base/variables.css">
     <link rel="stylesheet" href="../../css/base/typographie.css">
@@ -20,6 +21,15 @@
 </head>
 
 <body>
+
+    <!-- Écran de chargement (voir css/base/protection.css) -->
+    <div class="ecran-chargement" role="status" aria-label="Chargement">
+      <div class="chargement-logo">
+        <svg class="chargement-v trainee-2" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="chargement-v trainee-1" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="chargement-v" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
 
     <div class="scroll-progress"></div>
 
@@ -223,8 +233,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="../../js/ui/progressionDefilement.js"></script>
-    <!-- À réactiver quand la page utilisera les vraies données :
-    <script type="module" src="../../js/core/protectionPage.js"></script> -->
+    <script type="module" src="../../js/core/protectionPage.js"></script>
     <script type="module" src="../../js/pages/tableauDeBord.js"></script>
     <script type="module" src="../../js/pages/explorer.js"></script>
 

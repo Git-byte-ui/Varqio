@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAFAFA">
+    <title>Mon profil | Varqio</title>
+    <link rel="icon" href="../../assets/Varqio-logo-LightTheme.svg">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/protection.css">
+    <link rel="stylesheet" href="../../css/pages/application/tableau-de-bord.css">
+    <link rel="stylesheet" href="../../css/pages/application/profil.css">
+    <link rel="stylesheet" href="../../css/base/global.css">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/typographie.css">
+    <link rel="stylesheet" href="../../css/layout/footer.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Écran de chargement (voir css/base/protection.css) -->
+    <div class="ecran-chargement" role="status" aria-label="Chargement">
+      <div class="chargement-logo">
+        <svg class="chargement-v trainee-2" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="chargement-v trainee-1" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="chargement-v" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <div class="scroll-progress"></div>
+    <div class="bg-lines" aria-hidden="true">
+        <svg class="bg-line bg-line-1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 150 C 200 50, 500 250, 900 120 S 1600 180, 1900 80"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+        <svg class="bg-line bg-line-2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 450 C 250 550, 600 350, 950 480 S 1650 400, 1900 500"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+        <svg class="bg-line bg-line-3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 750 C 300 650, 650 820, 1000 700 S 1650 780, 1900 680"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+    </div>
+
+    <header class="barre-navigation">
+        <a href="../../index.html" class="logo-navigation">
+            <img src="../../assets/Varqio-logo-LightTheme.svg" alt="Varqio">
+        </a>
+
+        <nav class="liens-navigation">
+            <a href="tableau-de-bord.html">Accueil</a>
+            <a href="explorer.html">Explorer</a>
+            <a href="messagerie.html">Messagerie</a>
+        </nav>
+
+        <div class="actions-navigation">
+
+            <div class="conteneur-dropdown">
+                <button class="bouton-notifications" aria-label="Notifications" id="bouton-notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="pastille-notif" id="pastille-notif" hidden></span>
+                </button>
+
+                <div class="panneau-dropdown panneau-notifications" id="panneau-notifications">
+                    <div class="entete-dropdown">
+                        <h4>Notifications</h4>
+                    </div>
+                    <div class="etat-vide-dropdown" id="liste-notifications">
+                        <i class="fa-regular fa-bell-slash"></i>
+                        <p>Aucune notification pour le moment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conteneur-dropdown">
+                <button class="profil-navigation" id="bouton-profil">
+                    <span class="avatar-profil" id="avatar-profil">A</span>
+                    <span class="nom-profil" id="nom-profil">Mon profil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="panneau-dropdown panneau-profil" id="panneau-profil">
+                    <a href="profil.html" class="item-dropdown">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="parametres.html" class="item-dropdown">
+                        <i class="fa-solid fa-gear"></i> Paramètres
+                    </a>
+                    <hr class="separateur-dropdown">
+                    <button class="item-dropdown item-deconnexion" id="bouton-deconnexion">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Se déconnecter
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="contenu-principal page-profil">
+
+        <div class="bienvenue-tableau">
+            <div class="entete-profil">
+                <span class="avatar-grand" id="profil-avatar" aria-hidden="true"></span>
+                <div>
+                    <span class="surtitre-bienvenue">VOTRE PROFIL</span>
+                    <h1 id="profil-nom">Mon profil</h1>
+                    <p id="profil-sous-titre"></p>
+                </div>
+            </div>
+
+            <button type="button" class="bouton-profil" id="bouton-modifier" hidden>
+                <i class="fa-solid fa-pen"></i>
+                Modifier mon profil
+            </button>
+        </div>
+
+        <p class="message-profil" id="message-profil" role="status" hidden></p>
+
+        <div class="grille-profil">
+
+            <!-- Lecture -->
+            <section class="section-tableau" id="vue-profil">
+                <div class="titre-section">
+                    <div>
+                        <span class="surtitre-section">VISIBLE PAR LES MEMBRES</span>
+                        <h2 id="titre-informations">Informations</h2>
+                    </div>
+                </div>
+
+                <dl class="liste-infos" id="liste-infos"></dl>
+            </section>
+
+            <!-- Modification -->
+            <section class="section-tableau" id="edition-profil" hidden>
+                <div class="titre-section">
+                    <div>
+                        <span class="surtitre-section">MODIFIER</span>
+                        <h2>Vos informations</h2>
+                    </div>
+                </div>
+
+                <form class="formulaire-profil" id="formulaire-profil" novalidate>
+
+                    <div class="champ-profil">
+                        <label for="champ-nom">Nom complet</label>
+                        <input type="text" id="champ-nom" name="nomComplet" maxlength="200" required>
+                    </div>
+
+                    <div class="champ-profil">
+                        <label for="champ-ville">Ville</label>
+                        <input type="text" id="champ-ville" name="ville" maxlength="200">
+                    </div>
+
+                    <div class="champ-profil champ-large">
+                        <label for="champ-linkedin">Profil LinkedIn</label>
+                        <input type="url" id="champ-linkedin" name="lienLinkedIn" maxlength="500" placeholder="https://www.linkedin.com/in/...">
+                    </div>
+
+                    <!-- Fondateur -->
+                    <div class="groupe-type" data-type="fondateur" hidden>
+                        <div class="champ-profil">
+                            <label for="champ-startup">Nom de la startup</label>
+                            <input type="text" id="champ-startup" name="nomStartup" maxlength="200">
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-site">Site web</label>
+                            <input type="url" id="champ-site" name="siteWeb" maxlength="500" placeholder="https://...">
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-stade">Stade de développement</label>
+                            <select id="champ-stade" name="stadeStartup"></select>
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-secteur">Secteur d'activité</label>
+                            <select id="champ-secteur" name="secteurStartup"></select>
+                        </div>
+
+                        <div class="champ-profil champ-large">
+                            <label for="champ-presentation">Présentation du projet</label>
+                            <textarea id="champ-presentation" name="presentationProjet" rows="6" maxlength="10000"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Investisseur -->
+                    <div class="groupe-type" data-type="investisseur" hidden>
+                        <div class="champ-profil">
+                            <label for="champ-type-investisseur">Type d'investisseur</label>
+                            <select id="champ-type-investisseur" name="typeInvestisseur"></select>
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-ticket">Ticket habituel</label>
+                            <select id="champ-ticket" name="ticketHabituel"></select>
+                        </div>
+
+                        <fieldset class="champ-profil champ-large">
+                            <legend>Secteurs préférés</legend>
+                            <div class="cases-profil" id="cases-secteurs"></div>
+                        </fieldset>
+
+                        <fieldset class="champ-profil champ-large">
+                            <legend>Stades préférés</legend>
+                            <div class="cases-profil" id="cases-stades"></div>
+                        </fieldset>
+                    </div>
+
+                    <div class="actions-formulaire champ-large">
+                        <button type="button" class="bouton-secondaire" id="bouton-annuler">Annuler</button>
+                        <button type="submit" class="bouton-profil" id="bouton-enregistrer">Enregistrer</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Compte (privé) -->
+            <aside class="section-tableau section-compte">
+                <div class="titre-section">
+                    <div>
+                        <span class="surtitre-section">PRIVÉ</span>
+                        <h2>Votre compte</h2>
+                    </div>
+                </div>
+
+                <dl class="liste-infos">
+                    <div>
+                        <dt>Adresse e-mail</dt>
+                        <dd id="compte-email">-</dd>
+                    </div>
+                    <div>
+                        <dt>Membre depuis</dt>
+                        <dd id="compte-date">-</dd>
+                    </div>
+                </dl>
+
+                <p class="note-compte">
+                    <i class="fa-solid fa-lock"></i>
+                    Votre adresse e-mail n'est jamais affichée.
+                </p>
+            </aside>
+
+        </div>
+    </main>
+
+    <script src="../../js/ui/progressionDefilement.js"></script>
+    <script type="module" src="../../js/core/protectionPage.js"></script>
+    <script type="module" src="../../js/pages/tableauDeBord.js"></script>
+    <script type="module" src="../../js/pages/profil.js"></script>
+
+</body>
+</html>

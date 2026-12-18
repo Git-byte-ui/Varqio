@@ -169,6 +169,7 @@ gcloud run services logs read activermembre --region=europe-west9 --project=varq
 | [etatNavigation.js](js/core/etatNavigation.js) | Chargé dans le `<head>` : affiche tout de suite le bon bouton de navbar d'après la dernière visite |
 | [memoireConnexion.js](js/core/memoireConnexion.js) | Retient si le visiteur est un membre actif (affichage uniquement) |
 | [tableauDeBord.js](js/pages/tableauDeBord.js) | Menus déroulants (notifications, profil) et déconnexion |
+| [profil.js](js/pages/profil.js) | Page « Mon profil » : affiche `users/{uid}` et enregistre les modifications (champs autorisés uniquement, voir les règles Firestore) |
 | [validationFormulaire.js](js/ui/validationFormulaire.js) | Validation et messages d'erreur des formulaires `.signup-form` |
 | [formulaireContact.js](js/pages/formulaireContact.js) | Validation du formulaire de contact |
 | [selectPersonnalise.js](js/ui/selectPersonnalise.js) | Listes déroulantes personnalisées (`.custom-select`) |
@@ -210,4 +211,4 @@ Les variables CSS sont définies dans [css/base/variables.css](css/base/variable
 
 ## Points connus à corriger
 
-- Le tableau de bord pointe vers `explorer.html`, `messagerie.html`, `profil.html` et `parametres.html`, qui n'existent pas encore.
+- Le tableau de bord pointe vers `messagerie.html` et `parametres.html`, qui n'existent pas encore.

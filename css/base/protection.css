@@ -3,3 +3,77 @@
 html:not(.page-autorisee) body {
     visibility: hidden;
 }
+
+/* Écran de chargement : visible pendant la vérification de l'accès,
+   puis il s'efface dès que la page est autorisée. */
+.ecran-chargement {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: #FAFAFA;
+    visibility: visible; /* reste visible alors que le body est masqué */
+    opacity: 1;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.page-autorisee .ecran-chargement {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Apparition retardée : rien ne clignote si la vérification est rapide. */
+.chargement-logo {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    opacity: 0;
+    animation: chargement-apparition 0.3s ease 0.2s forwards;
+}
+
+.chargement-v {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--couleur-main1, #0F4310);
+    animation: chargement-rotation 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Copies en retard et floues : effet de flou de mouvement. */
+.chargement-v.trainee-1 {
+    opacity: 0.35;
+    filter: blur(1.5px);
+    animation-delay: 0.04s;
+}
+
+.chargement-v.trainee-2 {
+    opacity: 0.15;
+    filter: blur(3px);
+    animation-delay: 0.08s;
+}
+
+@keyframes chargement-rotation {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes chargement-apparition {
+    to { opacity: 1; }
+}
+
+/* Mouvements réduits : simple pulsation, sans rotation ni traînée. */
+@media (prefers-reduced-motion: reduce) {
+    .chargement-v {
+        animation: chargement-pulsation 1.4s ease-in-out infinite;
+    }
+
+    .chargement-v.trainee-1,
+    .chargement-v.trainee-2 {
+        display: none;
+    }
+
+    @keyframes chargement-pulsation {
+        50% { opacity: 0.4; }
+    }
+}
