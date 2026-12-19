@@ -121,6 +121,8 @@
             </button>
         </div>
 
+        <section class="completion-profil" id="completion-profil" hidden></section>
+
         <p class="message-profil" id="message-profil" role="status" hidden></p>
 
         <div class="grille-profil">
@@ -129,12 +131,18 @@
             <section class="section-tableau" id="vue-profil">
                 <div class="titre-section">
                     <div>
-                        <span class="surtitre-section">VISIBLE PAR LES MEMBRES</span>
+                        <span class="surtitre-section">VOS INFORMATIONS</span>
                         <h2 id="titre-informations">Informations</h2>
                     </div>
                 </div>
 
+                <img class="image-profil" id="profil-image" alt="Image de votre startup" hidden>
                 <dl class="liste-infos" id="liste-infos"></dl>
+
+                <p class="note-compte">
+                    <i class="fa-regular fa-eye"></i>
+                    <span id="note-visibilite"></span>
+                </p>
             </section>
 
             <!-- Modification -->
@@ -163,8 +171,25 @@
                         <input type="url" id="champ-linkedin" name="lienLinkedIn" maxlength="500" placeholder="https://www.linkedin.com/in/...">
                     </div>
 
+                    <fieldset class="champ-profil champ-large">
+                        <legend>Couleur de votre logo</legend>
+                        <div class="choix-couleurs" id="choix-couleurs"></div>
+                    </fieldset>
+
                     <!-- Fondateur -->
                     <div class="groupe-type" data-type="fondateur" hidden>
+                        <div class="champ-profil champ-large">
+                            <label for="champ-image">Image dans Explorer</label>
+                            <img class="image-profil" id="apercu-image" alt="Aperçu de l'image" hidden>
+                            <input type="file" id="champ-image" accept="image/jpeg,image/png,image/webp">
+                            <button type="button" class="bouton-retirer" id="bouton-retirer-image" hidden>Retirer l'image</button>
+                        </div>
+
+                        <div class="champ-profil champ-large">
+                            <label for="champ-accroche">Phrase d'accroche</label>
+                            <input type="text" id="champ-accroche" name="accroche" maxlength="140" placeholder="Votre projet en une phrase">
+                        </div>
+
                         <div class="champ-profil">
                             <label for="champ-startup">Nom de la startup</label>
                             <input type="text" id="champ-startup" name="nomStartup" maxlength="200">
@@ -183,6 +208,26 @@
                         <div class="champ-profil">
                             <label for="champ-secteur">Secteur d'activité</label>
                             <select id="champ-secteur" name="secteurStartup"></select>
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-montant">Montant recherché</label>
+                            <input type="text" id="champ-montant" name="montantRecherche" maxlength="50" placeholder="300 000 €">
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-equipe">Taille de l'équipe</label>
+                            <input type="number" id="champ-equipe" name="tailleEquipe" min="1" max="99999" step="1">
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-traction">Premiers résultats</label>
+                            <input type="text" id="champ-traction" name="traction" maxlength="200" placeholder="85 clients, 3 pilotes en cours...">
+                        </div>
+
+                        <div class="champ-profil">
+                            <label for="champ-annee">Année de création</label>
+                            <input type="text" id="champ-annee" name="anneeCreation" maxlength="4" inputmode="numeric" placeholder="2024">
                         </div>
 
                         <div class="champ-profil champ-large">

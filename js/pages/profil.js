@@ -4,6 +4,10 @@
 // Firestore refusent toute autre modification (statut, type de profil, email...).
 
 import { auth, db } from "../core/firebase.js";
+import { publierProfil } from "../core/profilPublic.js";
+import { afficherCompletion } from "../core/completion.js";
+import { chargerCouverture, reduireImage } from "../core/couverture.js";
+import { COULEURS, SECTEURS, STADES, TICKETS, TYPES_INVESTISSEUR, appliquerCouleur } from "../core/libelles.js";
 import {
     onAuthStateChanged,
     updateProfile
@@ -11,55 +15,17 @@ import {
 import {
     doc,
     getDoc,
-    updateDoc,
-    serverTimestamp
+    serverTimestamp,
+    writeBatch
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-// --- Libellés (mêmes valeurs que le formulaire d'inscription) -------
-
-const STADES = {
-    idee: "Idée",
-    prototype_mvp: "MVP / prototype",
-    premiers_revenus: "Premiers revenus",
-    croissance: "Croissance"
-};
-
-const SECTEURS = {
-    saas_b2b: "SaaS & B2B",
-    fintech: "Fintech",
-    sante: "Santé",
-    climat_impact: "Climat & impact",
-    deeptech_ia: "Deeptech & IA",
-    commerce_consommation: "Commerce & consommation",
-    industrie_mobilite: "Industrie & mobilité",
-    autre: "Autre"
-};
 
 // Secteurs proposés aux investisseurs à l'inscription.
 const SECTEURS_PREFERES = ["saas_b2b", "fintech", "sante", "climat_impact", "deeptech_ia", "autre"];
 
-const TYPES_INVESTISSEUR = {
-    individuel: "Investisseur individuel",
-    business_angel: "Business Angel",
-    capital_risque: "Fonds de capital-risque",
-    investissement_corporate: "Corporate Venture",
-    syndicat_investisseurs: "Syndicat d'investisseurs",
-    family_office: "Family Office",
-    autre: "Autre"
-};
-
-const TICKETS = {
-    moins_25k: "Moins de 25 000 €",
-    "25k_100k": "25 000 € - 100 000 €",
-    "100k_500k": "100 000 € - 500 000 €",
-    "500k_1m": "500 000 € - 1 M€",
-    plus_1m: "Plus de 1 M€",
-    aucune_idee: "Je ne sais pas"
-};
-
 const CHAMPS_MODIFIABLES = {
-    communs: ["nomComplet", "ville", "lienLinkedIn"],
-    fondateur: ["nomStartup", "stadeStartup", "secteurStartup", "presentationProjet", "siteWeb"],
+    communs: ["nomComplet", "ville", "lienLinkedIn", "couleurProfil"],
+    fondateur: ["nomStartup", "stadeStartup", "secteurStartup", "presentationProjet", "siteWeb",
+        "accroche", "montantRecherche", "tailleEquipe", "traction", "anneeCreation"],
     investisseur: ["typeInvestisseur", "secteursPreferes", "stadesPreferes", "ticketHabituel"]
 };
 
@@ -76,6 +42,7 @@ const message = $("message-profil");
 
 let utilisateur = null;
 let profil = null;
+let nouvelleImage;  // undefined : inchangée, null : à retirer, texte : à enregistrer
 
 // --- Outils --------------------------------------------------------
 
@@ -109,6 +76,34 @@ function remplirCases(conteneur, nom, cles, libelles, cochees = []) {
         label.append(caseACocher, " ", libelles[cle]);
         conteneur.append(label);
     }
+}
+
+function remplirCouleurs(couleurActuelle) {
+    $("choix-couleurs").replaceChildren(...Object.entries(COULEURS).map(([cle, couleur]) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        const pastille = document.createElement("span");
+        label.title = couleur.nom;
+        radio.type = "radio";
+        radio.name = "couleurProfil";
+        radio.value = cle;
+        radio.checked = cle === couleurActuelle;
+        radio.setAttribute("aria-label", couleur.nom);
+        radio.addEventListener("change", () => appliquerCouleur($("profil-avatar"), cle));
+        pastille.style.background = couleur.fond;
+        label.append(radio, pastille);
+        return label;
+    }));
+}
+
+function montrerImage(element, source) {
+    element.hidden = !source;
+    if (source) element.src = source;
+    else element.removeAttribute("src");
+}
+
+async function imageActuelle() {
+    return profil.imageStartup ? chargerCouverture(utilisateur.uid, profil.imageStartup) : null;
 }
 
 function dateLisible(valeur) {
@@ -150,6 +145,12 @@ function afficherProfil() {
 
     $("profil-nom").textContent = nom;
     $("profil-avatar").textContent = nom.charAt(0).toUpperCase();
+    appliquerCouleur($("profil-avatar"), p.couleurProfil);
+    afficherCompletion($("completion-profil"), p, utilisateur.uid);
+    imageActuelle().then(image => montrerImage($("profil-image"), image));
+    $("note-visibilite").textContent = estFondateur
+        ? "Les autres membres voient ces informations dans Explorer, sauf votre LinkedIn."
+        : "Les autres membres voient votre nom, votre ville et votre type d'investisseur.";
     $("profil-sous-titre").textContent =
         (estFondateur ? "Fondateur" : "Investisseur") + (p.ville ? `, ${p.ville}` : "");
 
@@ -162,9 +163,14 @@ function afficherProfil() {
     if (estFondateur) {
         $("titre-informations").textContent = "Votre startup";
         ajouterInfo(liste, "Startup", p.nomStartup);
+        ajouterInfo(liste, "Accroche", p.accroche);
         ajouterInfo(liste, "Stade", STADES[p.stadeStartup]);
         ajouterInfo(liste, "Secteur", SECTEURS[p.secteurStartup]);
         ajouterInfo(liste, "Site web", p.siteWeb, lienSur(p.siteWeb));
+        ajouterInfo(liste, "Année de création", p.anneeCreation);
+        ajouterInfo(liste, "Montant recherché", p.montantRecherche);
+        ajouterInfo(liste, "Taille de l'équipe", p.tailleEquipe);
+        ajouterInfo(liste, "Premiers résultats", p.traction);
         ajouterInfo(liste, "Présentation", p.presentationProjet);
     } else {
         $("titre-informations").textContent = "Vos préférences";
@@ -182,21 +188,28 @@ function afficherProfil() {
 
 // --- Modification --------------------------------------------------
 
-function ouvrirEdition() {
+function ouvrirEdition(champ = "nomComplet") {
     const p = profil;
 
     form.nomComplet.value = p.nomComplet ?? "";
     form.ville.value = p.ville ?? "";
     form.lienLinkedIn.value = p.lienLinkedIn ?? "";
+    remplirCouleurs(p.couleurProfil);
 
     form.querySelectorAll(".groupe-type").forEach(groupe => {
         groupe.hidden = groupe.dataset.type !== p.typeProfil;
     });
 
     if (p.typeProfil === "fondateur") {
-        form.nomStartup.value = p.nomStartup ?? "";
-        form.siteWeb.value = p.siteWeb ?? "";
-        form.presentationProjet.value = p.presentationProjet ?? "";
+        for (const nom of ["nomStartup", "siteWeb", "presentationProjet", "accroche",
+            "montantRecherche", "tailleEquipe", "traction", "anneeCreation"]) {
+            form.elements[nom].value = p[nom] ?? "";
+        }
+        nouvelleImage = undefined;
+        $("champ-image").value = "";
+        imageActuelle().then(image => {
+            if (nouvelleImage === undefined) afficherApercu(image);
+        });
         remplirSelect(form.stadeStartup, STADES, p.stadeStartup);
         remplirSelect(form.secteurStartup, SECTEURS, p.secteurStartup);
     } else {
@@ -210,7 +223,39 @@ function ouvrirEdition() {
     vue.hidden = true;
     edition.hidden = false;
     boutonModifier.hidden = true;
-    form.nomComplet.focus();
+
+    const cible = champ === "imageStartup" ? $("champ-image") : form.elements[champ];
+    const element = cible instanceof RadioNodeList ? cible[0] : cible;
+    (element ?? form.nomComplet).focus();
+}
+
+function afficherApercu(image) {
+    montrerImage($("apercu-image"), image);
+    $("bouton-retirer-image").hidden = !image;
+}
+
+async function choisirImage() {
+    const fichier = $("champ-image").files[0];
+    if (!fichier) return;
+
+    // Une grande photo peut prendre un instant : pas d'enregistrement avant la fin.
+    $("champ-image").disabled = true;
+    boutonEnregistrer.disabled = true;
+    boutonEnregistrer.textContent = "Préparation de l'image...";
+
+    try {
+        nouvelleImage = await reduireImage(fichier);
+        afficherApercu(nouvelleImage);
+        message.hidden = true;
+    } catch (error) {
+        console.error("Erreur de lecture de l'image :", error);
+        $("champ-image").value = "";
+        afficherMessage("Cette image ne peut pas être utilisée. Essayez un fichier JPG ou PNG.", "erreur");
+    } finally {
+        $("champ-image").disabled = false;
+        boutonEnregistrer.disabled = false;
+        boutonEnregistrer.textContent = "Enregistrer";
+    }
 }
 
 function fermerEdition() {
@@ -241,6 +286,9 @@ function erreurFormulaire(donnees) {
     if (donnees.siteWeb && !lienSur(donnees.siteWeb)) {
         return "Le site web doit commencer par https://";
     }
+    if (donnees.anneeCreation && !/^(19|20)\d{2}$/.test(donnees.anneeCreation)) {
+        return "L'année de création doit comporter quatre chiffres, par exemple 2024.";
+    }
     return null;
 }
 
@@ -251,6 +299,7 @@ async function enregistrer(event) {
     const erreur = erreurFormulaire(donnees);
     if (erreur) {
         afficherMessage(erreur, "erreur");
+        message.scrollIntoView({ block: "center" });
         return;
     }
 
@@ -262,6 +311,11 @@ async function enregistrer(event) {
         }
     }
 
+    // imageStartup change à chaque image, pour que les autres pages la rechargent.
+    if (profil.typeProfil === "fondateur" && nouvelleImage !== undefined) {
+        modifications.imageStartup = nouvelleImage ? String(Date.now()) : "";
+    }
+
     if (Object.keys(modifications).length === 0) {
         fermerEdition();
         return;
@@ -271,10 +325,17 @@ async function enregistrer(event) {
     boutonEnregistrer.textContent = "Enregistrement...";
 
     try {
-        await updateDoc(doc(db, "users", utilisateur.uid), {
+        const lot = writeBatch(db);
+        lot.update(doc(db, "users", utilisateur.uid), {
             ...modifications,
             dateMiseAJour: serverTimestamp()
         });
+        if (modifications.imageStartup !== undefined) {
+            const couvertureRef = doc(db, "couvertures", utilisateur.uid);
+            if (nouvelleImage) lot.set(couvertureRef, { image: nouvelleImage });
+            else lot.delete(couvertureRef);
+        }
+        await lot.commit();
 
         if (modifications.nomComplet) {
             await updateProfile(utilisateur, { displayName: modifications.nomComplet });
@@ -283,9 +344,12 @@ async function enregistrer(event) {
         }
 
         Object.assign(profil, modifications);
+        await publierProfil(utilisateur.uid, profil);
         afficherProfil();
+        appliquerCouleur($("avatar-profil"), profil.couleurProfil);
         fermerEdition();
         afficherMessage("Votre profil a été mis à jour.");
+        window.scrollTo({ top: 0 });
 
     } catch (error) {
         console.error("Erreur d'enregistrement du profil :", error.code, error);
@@ -298,9 +362,22 @@ async function enregistrer(event) {
 
 // --- Démarrage -----------------------------------------------------
 
-boutonModifier.addEventListener("click", ouvrirEdition);
+boutonModifier.addEventListener("click", () => ouvrirEdition());
+$("champ-image").addEventListener("change", choisirImage);
+$("bouton-retirer-image").addEventListener("click", () => {
+    nouvelleImage = null;
+    $("champ-image").value = "";
+    afficherApercu(null);
+});
+$("completion-profil").addEventListener("click", event => {
+    const lien = event.target.closest("[data-champ]");
+    if (!lien) return;
+    event.preventDefault();
+    ouvrirEdition(lien.dataset.champ);
+});
 $("bouton-annuler").addEventListener("click", () => {
     message.hidden = true;
+    appliquerCouleur($("profil-avatar"), profil.couleurProfil);
     fermerEdition();
 });
 form.addEventListener("submit", enregistrer);
@@ -317,6 +394,13 @@ onAuthStateChanged(auth, async user => {
         profil = snapshot.data();
         afficherProfil();
         boutonModifier.hidden = false;
+
+        // profil.html?modifier=accroche ouvre directement ce champ.
+        const champ = new URLSearchParams(location.search).get("modifier");
+        if (champ) {
+            history.replaceState(null, "", location.pathname);
+            ouvrirEdition(champ);
+        }
     } catch (error) {
         console.error("Erreur de chargement du profil :", error.code, error);
         afficherMessage("Impossible de charger votre profil. Veuillez actualiser la page.", "erreur");

@@ -363,6 +363,105 @@
     font-size: 11px;
 }
 
+/* --- Avancement du profil --- */
+.completion-profil {
+    margin-bottom: 45px;
+    padding: 24px 27px;
+    background: #FFFFFF;
+    border: 1px solid rgba(20, 23, 15, 0.1);
+    border-radius: 10px;
+    text-align: left;
+}
+
+.completion-profil[hidden] {
+    display: none;
+}
+
+.completion-profil h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.completion-profil p {
+    margin-top: 6px;
+    color: var(--mutée);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.jauge-completion {
+    height: 8px;
+    margin: 18px 0;
+    background: #E4EFE1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.jauge-completion span {
+    height: 100%;
+    display: block;
+    background: var(--coul-princ);
+    border-radius: 4px;
+}
+
+.suggestions-completion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.suggestion {
+    display: inline-flex;
+    border: 1px solid rgba(15, 67, 16, 0.25);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.suggestion button {
+    padding: 8px 13px 8px 10px;
+    background: none;
+    border: none;
+    border-left: 1px solid rgba(15, 67, 16, 0.15);
+    color: var(--mutée);
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.suggestion button:hover {
+    background: #F2F2F2;
+}
+
+.suggestions-completion a {
+    padding: 8px 10px 8px 13px;
+    color: var(--coul-princ);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.suggestions-completion a:hover {
+    background: #E4EFE1;
+}
+
+/* Nombre de conversations non lues, à côté de « Messagerie » */
+.compteur-messages {
+    min-width: 18px;
+    height: 18px;
+    margin-left: 7px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    background: var(--coul-princ);
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+}
+
 /* --- Dropdowns (notifications + profil) --- */
 
 .conteneur-dropdown {

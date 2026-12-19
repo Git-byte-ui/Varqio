@@ -42,19 +42,6 @@
     gap: 14px;
 }
 
-.badge-demo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 13px;
-    border: 1px dashed rgba(20, 23, 15, 0.25);
-    border-radius: 999px;
-    color: var(--coul-secondaire);
-    font-size: 11px;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
 .choix-mode {
     display: inline-flex;
     padding: 4px;
@@ -86,6 +73,28 @@
 
 /* ============ ÉLÉMENTS COMMUNS ============ */
 
+.explorer [hidden] {
+    display: none !important;
+}
+
+.erreur-explorer {
+    padding: 14px 18px;
+    background: #FBE9E9;
+    border-radius: 8px;
+    color: #9B1C1C !important;
+    font-size: 13px;
+}
+
+.lien-site {
+    color: var(--coul-princ);
+    font-weight: 600;
+}
+
+.bouton-interet:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .logo-startup {
     width: 40px;
     height: 40px;
@@ -94,8 +103,6 @@
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    background: linear-gradient(150deg, var(--degrade-a, var(--coul-princ)), var(--degrade-b, var(--coul-princ)));
-    color: #FFFFFF;
     font-family: "Manrope", sans-serif;
     font-size: 14px;
     font-weight: 800;

@@ -1,4 +1,8 @@
 import { auth } from "../core/firebase.js";
+import { ecouterConversations, estNonLue } from "../core/conversations.js";
+import { afficherCompletion } from "../core/completion.js";
+import { appliquerCouleur } from "../core/libelles.js";
+import { profilPret } from "../core/protectionPage.js";
 import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -53,9 +57,43 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // --- Couleur du logo et avancement du profil ---
+    profilPret.then(({ user, profil }) => {
+        appliquerCouleur(document.getElementById("avatar-profil"), profil.couleurProfil);
+
+        const completion = document.getElementById("completion-tableau");
+        if (completion) afficherCompletion(completion, profil, user.uid);
+    });
+
+    // --- Conversations non lues (navigation et tableau de bord) ---
+    const lienMessagerie = document.querySelector('.liens-navigation a[href="messagerie.html"]');
+    const indicateurMessages = document.getElementById("indicateur-messages");
+    let arreterConversations = null;
+
+    function afficherNonLues(nombre) {
+        if (indicateurMessages) indicateurMessages.textContent = nombre;
+
+        lienMessagerie?.querySelector(".compteur-messages")?.remove();
+        if (!lienMessagerie || nombre === 0) return;
+
+        const compteur = document.createElement("span");
+        compteur.className = "compteur-messages";
+        compteur.textContent = nombre;
+        lienMessagerie.append(compteur);
+    }
+
     // --- Affiche le nom/initiale de l'utilisateur connecté ---
     auth.onAuthStateChanged((user) => {
+        arreterConversations?.();
+        arreterConversations = null;
+
         if (user) {
+            arreterConversations = ecouterConversations(
+                user.uid,
+                conversations => afficherNonLues(conversations.filter(c => estNonLue(c, user.uid)).length),
+                error => console.error("Erreur de chargement des conversations :", error.code)
+            );
+
             const nomProfil = document.getElementById("nom-profil");
             const avatarProfil = document.getElementById("avatar-profil");
 

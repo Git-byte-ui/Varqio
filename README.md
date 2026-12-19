@@ -119,6 +119,9 @@ Le paramètre d'URL `?profil=fondateur` ou `?profil=investisseur` présélection
 | -------------- | -------- | ----------------- |
 | `applications` | `{uid}`  | `typeProfil`, `nomComplet`, `ville`, `adresseEmail`, `lienLinkedIn`, `statut`, `dateCandidature` — plus `nomStartup`, `stadeStartup`, `secteurStartup`, `presentationProjet`, `siteWeb` (fondateur) ou `typeInvestisseur`, `secteursPreferes`, `stadesPreferes`, `ticketHabituel` (investisseur) |
 | `users`        | `{uid}`  | Champs de la candidature, `statut` (`"actif"` pour accéder au dashboard), `dateActivation` |
+| `profils`      | `{uid}`  | Copie publique de `users` pour Explorer et la messagerie, sans l'email ni le LinkedIn (liste des champs dans [profilPublic.js](js/core/profilPublic.js)) |
+| `couvertures`  | `{uid}`  | `image` : image de la startup, réduite en JPEG par le navigateur |
+| `conversations` | `{uidA_uidB}` (triés) | `participants`, `initiateur`, `statut` (`demande`, `acceptee`, `refusee`), `dernierMessage`, `lu` ; messages dans la sous-collection `messages` (`auteur`, `texte`, `date`) |
 
 > L'accès au dashboard exige un profil `users/{uid}` avec `statut: "actif"`. Pour accepter un membre, passer le `statut` de sa candidature à `accepte` : la fonction [activerMembre](cloud-functions/activerMembre/index.js), déployée sur Google Cloud, fait le reste.
 
@@ -132,7 +135,7 @@ Quand le `statut` d'une candidature passe à `accepte` (ou `actif`), la fonction
 | ------ | ------- |
 | Accepter une candidature | `applications/{uid}` : `statut` → `accepte` (sans accent ni guillemets) |
 | Refuser une candidature | `applications/{uid}` : `statut` → `refuse` (le document ne bouge pas) |
-| Suspendre un membre | `users/{uid}` : `statut` → toute autre valeur que `actif`, par exemple `suspendu` |
+| Suspendre un membre | `users/{uid}` : `statut` → toute autre valeur que `actif`, par exemple `suspendu`, puis supprimer `profils/{uid}` pour le retirer de la recherche |
 
 La fonction ne réagit qu'aux **modifications** : si une candidature est restée en `accepte` sans être déplacée, la remettre à `en_attente`, puis à `accepte`.
 
@@ -170,6 +173,13 @@ gcloud run services logs read activermembre --region=europe-west9 --project=varq
 | [memoireConnexion.js](js/core/memoireConnexion.js) | Retient si le visiteur est un membre actif (affichage uniquement) |
 | [tableauDeBord.js](js/pages/tableauDeBord.js) | Menus déroulants (notifications, profil) et déconnexion |
 | [profil.js](js/pages/profil.js) | Page « Mon profil » : affiche `users/{uid}` et enregistre les modifications (champs autorisés uniquement, voir les règles Firestore) |
+| [explorer.js](js/pages/explorer.js) | Page « Explorer » : startups des fondateurs inscrits. « Je suis intéressé » (investisseurs seulement) envoie une demande de contact |
+| [messagerie.js](js/pages/messagerie.js) | Page « Messagerie » : demandes reçues et discussions en temps réel. `messagerie.html?avec={uid}` ouvre une discussion |
+| [conversations.js](js/core/conversations.js) | Écoute des conversations, calcul des non lues, envoi et annulation des demandes |
+| [completion.js](js/core/completion.js) | Indicateur « profil complété à X % » |
+| [couverture.js](js/core/couverture.js) | Réduction et chargement des images de startups |
+| [libelles.js](js/core/libelles.js) | Libellés (secteurs, stades, tickets...) et couleurs de logo |
+| [profilPublic.js](js/core/profilPublic.js) | Copie les informations publiques du membre dans `profils/{uid}` |
 | [validationFormulaire.js](js/ui/validationFormulaire.js) | Validation et messages d'erreur des formulaires `.signup-form` |
 | [formulaireContact.js](js/pages/formulaireContact.js) | Validation du formulaire de contact |
 | [selectPersonnalise.js](js/ui/selectPersonnalise.js) | Listes déroulantes personnalisées (`.custom-select`) |
@@ -211,4 +221,4 @@ Les variables CSS sont définies dans [css/base/variables.css](css/base/variable
 
 ## Points connus à corriger
 
-- Le tableau de bord pointe vers `messagerie.html` et `parametres.html`, qui n'existent pas encore.
+- Le tableau de bord pointe vers `parametres.html`, qui n'existe pas encore.

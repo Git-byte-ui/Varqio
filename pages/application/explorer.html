@@ -97,10 +97,6 @@
             </div>
 
             <div class="outils-entete">
-                <span class="badge-demo" title="Ces profils sont fictifs, en attendant la collection Firestore « profils ».">
-                    <i class="fa-solid fa-flask"></i> Démo
-                </span>
-
                 <div class="choix-mode" role="tablist" aria-label="Mode d'affichage">
                     <button type="button" role="tab" class="bouton-mode" data-mode="fil" aria-selected="true">
                         <i class="fa-solid fa-layer-group"></i> Fil
@@ -111,6 +107,8 @@
                 </div>
             </div>
         </div>
+
+        <p class="erreur-explorer" id="erreur-explorer" role="alert" hidden>Impossible de charger les startups. Veuillez actualiser la page.</p>
 
         <!-- ============ MODE GRILLE ============ -->
         <div class="vue vue-grille" id="vue-grille" hidden>
@@ -148,7 +146,7 @@
                         </select>
                     </label>
 
-                    <label class="option-case">
+                    <label class="option-case" data-investisseur>
                         <input type="checkbox" id="filtre-criteres">
                         <span>Seulement mes critères</span>
                     </label>
@@ -187,6 +185,14 @@
 
                 <div class="fil" id="fil" aria-label="Fil de startups"></div>
 
+                <div class="etat-vide" id="aucun-fil" hidden>
+                    <div class="icone-etat-vide">
+                        <i class="fa-regular fa-compass"></i>
+                    </div>
+                    <h3></h3>
+                    <p></p>
+                </div>
+
                 <div class="sentinelle" id="sentinelle-fil">
                     <span class="chargement" hidden><span></span><span></span><span></span></span>
                     <div class="fin-fil" hidden>
@@ -199,7 +205,7 @@
             </div>
 
             <aside class="cote-fil" aria-label="Raccourcis">
-                <section class="bloc-cote">
+                <section class="bloc-cote" data-investisseur>
                     <h3>Vos critères</h3>
                     <div class="etiquettes" id="criteres-investisseur"></div>
                     <label class="option-case">

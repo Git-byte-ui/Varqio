@@ -244,6 +244,67 @@
     accent-color: var(--coul-princ);
 }
 
+.image-profil {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    margin-bottom: 20px;
+    display: block;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.champ-profil .image-profil {
+    max-width: 360px;
+    margin-bottom: 4px;
+}
+
+.bouton-retirer {
+    align-self: flex-start;
+    padding: 4px 0;
+    background: none;
+    border: none;
+    color: #9B1C1C;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.choix-couleurs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.choix-couleurs label {
+    position: relative;
+    cursor: pointer;
+}
+
+.choix-couleurs input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.choix-couleurs span {
+    width: 36px;
+    height: 36px;
+    display: block;
+    border-radius: 50%;
+}
+
+.choix-couleurs input:checked + span {
+    outline: 2px solid var(--encre);
+    outline-offset: 3px;
+}
+
+.choix-couleurs input:focus-visible + span {
+    outline: 2px solid var(--coul-princ);
+    outline-offset: 3px;
+}
+
 .actions-formulaire {
     display: flex;
     justify-content: flex-end;

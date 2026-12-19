@@ -1,0 +1,426 @@
+/* Page « Messagerie » : complète les styles du tableau de bord. */
+
+/* La messagerie occupe tout l'écran sous la navigation :
+   seules les listes et les messages défilent. */
+.corps-messagerie {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.corps-messagerie .barre-navigation {
+    flex-shrink: 0;
+}
+
+.page-messagerie {
+    max-width: none;
+    min-height: 0;
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.page-messagerie [hidden] {
+    display: none !important;
+}
+
+/* Titre lu par les lecteurs d'écran, sans prendre de place. */
+.titre-messagerie {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.erreur-messagerie {
+    padding: 12px 18px;
+    background: #FBE9E9;
+    color: #9B1C1C;
+    font-size: 13px;
+}
+
+.messagerie {
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+/* --- Boutons --- */
+
+.bouton-vert,
+.bouton-clair {
+    min-height: 40px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    border: 1px solid var(--coul-princ);
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.bouton-vert {
+    background: var(--coul-princ);
+    color: #FFFFFF;
+}
+
+.bouton-vert:hover {
+    background: var(--couleur-maindeep1);
+}
+
+.bouton-clair {
+    background: #FFFFFF;
+    border-color: rgba(20, 23, 15, 0.15);
+    color: var(--encre);
+}
+
+.bouton-clair:hover,
+.bouton-icone:hover {
+    background: #F2F2F2;
+}
+
+.bouton-vert:disabled,
+.bouton-clair:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.bouton-icone {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--encre);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* --- Colonne de gauche --- */
+
+.colonne-contacts {
+    min-height: 0;
+    border-right: 1px solid rgba(20, 23, 15, 0.1);
+}
+
+.vue-contacts {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.entete-contacts {
+    min-height: 72px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.entete-contacts h2,
+.entete-discussion h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.entete-contacts .bouton-vert {
+    margin-left: auto;
+}
+
+.recherche-contacts {
+    margin: 0 18px 12px;
+    padding: 11px 13px;
+    border: 1px solid rgba(20, 23, 15, 0.15);
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.liste-contacts {
+    min-height: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.ligne-contact {
+    width: 100%;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: none;
+    border: none;
+    color: var(--encre);
+    font-family: "Inter", sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ligne-contact:hover {
+    background: #F6F8F5;
+}
+
+.ligne-contact.active {
+    background: #E4EFE1;
+}
+
+.avatar-contact {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #D2E5CD;
+    border-radius: 50%;
+    color: var(--coul-princ);
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.textes-contact {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.textes-contact strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.textes-contact strong,
+.apercu-contact {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.apercu-contact,
+.ligne-contact time {
+    color: var(--mutée);
+    font-size: 12px;
+}
+
+.ligne-contact time {
+    flex-shrink: 0;
+}
+
+.ligne-contact.non-lue .apercu-contact,
+.ligne-contact.non-lue time {
+    color: var(--coul-princ);
+    font-weight: 700;
+}
+
+.etiquette-demande {
+    padding: 3px 8px;
+    background: #D2E5CD;
+    border-radius: 4px;
+    color: var(--coul-princ);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.liste-vide {
+    padding: 18px;
+    color: var(--mutée);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.liste-vide p {
+    margin-bottom: 12px;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* --- Discussion --- */
+
+.colonne-discussion {
+    min-width: 0;
+    min-height: 0;
+}
+
+.colonne-discussion > .etat-vide {
+    height: 100%;
+}
+
+.discussion {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.entete-discussion {
+    min-height: 72px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(20, 23, 15, 0.1);
+}
+
+.entete-discussion p {
+    margin-top: 3px;
+    color: var(--mutée);
+    font-size: 12px;
+}
+
+.fil-messages {
+    min-height: 0;
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.jour-messages {
+    margin: 10px 0;
+    color: var(--mutée);
+    font-size: 11px;
+    text-align: center;
+}
+
+.bulle {
+    max-width: min(75%, 560px);
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+.bulle p {
+    color: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bulle time {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.75;
+    text-align: right;
+}
+
+.bulle.recue {
+    align-self: flex-start;
+    background: #F0F2EF;
+    color: var(--encre);
+}
+
+.bulle.envoyee {
+    align-self: flex-end;
+    background: var(--coul-princ);
+    color: #FFFFFF;
+}
+
+.note-discussion {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(20, 23, 15, 0.1);
+    color: var(--mutée);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reponse-demande,
+.formulaire-message {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(20, 23, 15, 0.1);
+}
+
+.reponse-demande p {
+    flex: 1;
+    color: var(--encre);
+    font-size: 13px;
+}
+
+.formulaire-message textarea {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 13px;
+    border: 1px solid rgba(20, 23, 15, 0.15);
+    border-radius: 6px;
+    color: var(--encre);
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: none;
+}
+
+.formulaire-message textarea:focus,
+.recherche-contacts:focus {
+    outline: 2px solid rgba(15, 67, 16, 0.35);
+    outline-offset: 1px;
+}
+
+/* --- Mobile : une colonne à la fois --- */
+
+@media (max-width: 800px) {
+    .messagerie {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Discussion ouverte : la flèche de retour remplace la navigation. */
+    .corps-messagerie:has(.discussion-ouverte) .barre-navigation {
+        display: none;
+    }
+
+    .fil-messages {
+        padding: 16px;
+    }
+
+    .bulle {
+        max-width: 85%;
+    }
+
+    .colonne-contacts {
+        border-right: none;
+    }
+
+    .messagerie:not(.discussion-ouverte) .colonne-discussion,
+    .messagerie.discussion-ouverte .colonne-contacts {
+        display: none;
+    }
+
+    .reponse-demande {
+        flex-wrap: wrap;
+    }
+
+    .reponse-demande p {
+        flex-basis: 100%;
+    }
+
+    .formulaire-message textarea,
+    .recherche-contacts {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#FAFAFA">
+    <title>Messagerie | Varqio</title>
+    <link rel="icon" href="../../assets/Varqio-logo-LightTheme.svg">
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/protection.css">
+    <link rel="stylesheet" href="../../css/pages/application/tableau-de-bord.css">
+    <link rel="stylesheet" href="../../css/pages/application/messagerie.css">
+    <link rel="stylesheet" href="../../css/base/global.css">
+    <link rel="stylesheet" href="../../css/base/variables.css">
+    <link rel="stylesheet" href="../../css/base/typographie.css">
+    <link rel="stylesheet" href="../../css/layout/footer.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="corps-messagerie">
+
+    <!-- Écran de chargement (voir css/base/protection.css) -->
+    <div class="ecran-chargement" role="status" aria-label="Chargement">
+      <div class="chargement-logo">
+        <svg class="chargement-v trainee-2" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="chargement-v trainee-1" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="chargement-v" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 8 L20 33 L35 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <div class="scroll-progress"></div>
+    <div class="bg-lines" aria-hidden="true">
+        <svg class="bg-line bg-line-1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 150 C 200 50, 500 250, 900 120 S 1600 180, 1900 80"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+        <svg class="bg-line bg-line-2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 450 C 250 550, 600 350, 950 480 S 1650 400, 1900 500"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+        <svg class="bg-line bg-line-3" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M -200 750 C 300 650, 650 820, 1000 700 S 1650 780, 1900 680"
+                  fill="none" stroke="#0F4310" stroke-width="1" stroke-dasharray="6 14" />
+        </svg>
+    </div>
+
+    <header class="barre-navigation">
+        <a href="../../index.html" class="logo-navigation">
+            <img src="../../assets/Varqio-logo-LightTheme.svg" alt="Varqio">
+        </a>
+
+        <nav class="liens-navigation">
+            <a href="tableau-de-bord.html">Accueil</a>
+            <a href="explorer.html">Explorer</a>
+            <a href="messagerie.html" class="actif">Messagerie</a>
+        </nav>
+
+        <div class="actions-navigation">
+
+            <div class="conteneur-dropdown">
+                <button class="bouton-notifications" aria-label="Notifications" id="bouton-notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="pastille-notif" id="pastille-notif" hidden></span>
+                </button>
+
+                <div class="panneau-dropdown panneau-notifications" id="panneau-notifications">
+                    <div class="entete-dropdown">
+                        <h4>Notifications</h4>
+                    </div>
+                    <div class="etat-vide-dropdown" id="liste-notifications">
+                        <i class="fa-regular fa-bell-slash"></i>
+                        <p>Aucune notification pour le moment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conteneur-dropdown">
+                <button class="profil-navigation" id="bouton-profil">
+                    <span class="avatar-profil" id="avatar-profil">A</span>
+                    <span class="nom-profil" id="nom-profil">Mon profil</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="panneau-dropdown panneau-profil" id="panneau-profil">
+                    <a href="profil.html" class="item-dropdown">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="parametres.html" class="item-dropdown">
+                        <i class="fa-solid fa-gear"></i> Paramètres
+                    </a>
+                    <hr class="separateur-dropdown">
+                    <button class="item-dropdown item-deconnexion" id="bouton-deconnexion">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Se déconnecter
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="contenu-principal page-messagerie">
+
+        <h1 class="titre-messagerie">Messagerie</h1>
+
+        <p class="erreur-messagerie" id="erreur-messagerie" role="alert" hidden></p>
+
+        <div class="messagerie" id="messagerie">
+
+            <aside class="colonne-contacts">
+
+                <section class="vue-contacts" id="vue-conversations">
+                    <div class="entete-contacts">
+                        <h2>Conversations</h2>
+                        <button type="button" class="bouton-vert" id="bouton-contacts">
+                            <i class="fa-regular fa-address-book"></i> Mes contacts
+                        </button>
+                    </div>
+                    <ul class="liste-contacts" id="liste-conversations"></ul>
+                    <div class="liste-vide" id="aucune-conversation" hidden>
+                        <p id="texte-aucune-conversation"></p>
+                        <a href="explorer.html" class="lien-texte" id="lien-explorer" hidden>Ouvrir Explorer</a>
+                    </div>
+                </section>
+
+                <section class="vue-contacts" id="vue-mes-contacts" hidden>
+                    <div class="entete-contacts">
+                        <button type="button" class="bouton-icone" id="bouton-retour-liste" aria-label="Revenir aux conversations">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <h2>Mes contacts</h2>
+                    </div>
+                    <input type="search" class="recherche-contacts" id="recherche-contacts" placeholder="Rechercher un contact" aria-label="Rechercher un contact">
+                    <ul class="liste-contacts" id="liste-contacts"></ul>
+                    <p class="liste-vide" id="aucun-contact" hidden></p>
+                </section>
+
+            </aside>
+
+            <section class="colonne-discussion">
+
+                <div class="etat-vide" id="discussion-vide">
+                    <div class="icone-etat-vide">
+                        <i class="fa-regular fa-comments"></i>
+                    </div>
+                    <h3>Vos échanges s'affichent ici.</h3>
+                    <p>Choisissez une conversation dans la liste.</p>
+                </div>
+
+                <div class="discussion" id="discussion" hidden>
+                    <header class="entete-discussion">
+                        <button type="button" class="bouton-icone" id="bouton-fermer-discussion" aria-label="Fermer la discussion">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <span class="avatar-contact" id="discussion-avatar" aria-hidden="true"></span>
+                        <div>
+                            <h2 id="discussion-nom"></h2>
+                            <p id="discussion-description"></p>
+                        </div>
+                    </header>
+
+                    <div class="fil-messages" id="fil-messages" role="log" aria-label="Messages" tabindex="0"></div>
+
+                    <p class="note-discussion" id="note-discussion" hidden></p>
+
+                    <div class="reponse-demande" id="reponse-demande" hidden>
+                        <p id="texte-demande"></p>
+                        <button type="button" class="bouton-clair" id="bouton-refuser">Refuser</button>
+                        <button type="button" class="bouton-vert" id="bouton-accepter">Accepter</button>
+                    </div>
+
+                    <form class="formulaire-message" id="formulaire-message">
+                        <textarea id="champ-message" rows="2" maxlength="4000" aria-label="Votre message" required></textarea>
+                        <button type="submit" class="bouton-vert" id="bouton-envoyer">Envoyer</button>
+                    </form>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script src="../../js/ui/progressionDefilement.js"></script>
+    <script type="module" src="../../js/core/protectionPage.js"></script>
+    <script type="module" src="../../js/pages/tableauDeBord.js"></script>
+    <script type="module" src="../../js/pages/messagerie.js"></script>
+
+</body>
+</html>

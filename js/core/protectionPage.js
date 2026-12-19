@@ -10,6 +10,7 @@
 
 import { auth, db } from "./firebase.js";
 import { memoriserMembre } from "./memoireConnexion.js";
+import { publierProfil } from "./profilPublic.js";
 import {
     onAuthStateChanged,
     signOut
@@ -18,6 +19,11 @@ import {
     doc,
     getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// Résolue avec { user, profil } quand l'accès est validé. Les autres scripts
+// s'en servent pour ne pas relire le profil.
+let signalerProfil;
+export const profilPret = new Promise(resolve => { signalerProfil = resolve; });
 
 const PAGE_CONNEXION = "../authentification/connexion.html";
 
@@ -51,6 +57,10 @@ onAuthStateChanged(auth, async user => {
 
         memoriserMembre(true);
         document.documentElement.classList.add("page-autorisee");
+
+        // Rend le membre visible des autres, sans retarder l'affichage.
+        publierProfil(user.uid, profil.data());
+        signalerProfil({ user, profil: profil.data() });
 
     } catch (error) {
         // En cas de doute, la page reste masquée.
